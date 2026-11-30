@@ -12,7 +12,7 @@ const { config } = await import('../src/config.js');
 if (motor === 'mysql') {
   const mysql = await import('mysql2/promise');
   const m = config.db.mysql;
-  const c = await mysql.createConnection({ host: m.host, port: m.port, user: m.usuario, password: m.clave });
+  const c = await mysql.createConnection({ host: m.host, port: m.port, user: m.usuario, password: m.clave, ssl: m.ssl ? { minVersion: 'TLSv1.2', rejectUnauthorized: true } : undefined });
   await c.query('DROP DATABASE IF EXISTS reposicion_test');
   await c.end();
 }

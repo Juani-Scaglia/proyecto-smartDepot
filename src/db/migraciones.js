@@ -95,6 +95,9 @@ export const mysql = [
   // 2 · deshacer: borrado lógico de compras y vuelta atrás de avisos cerrados
   [
     `ALTER TABLE compras ADD COLUMN borrada VARCHAR(30) NULL`,
-    `ALTER TABLE avisos ADD COLUMN estado_previo VARCHAR(12) NULL, ADD COLUMN cerrado_por INT NULL, ADD KEY avisos_cerrado_por (cerrado_por)`,
+    // En pasos separados: TiDB no permite indexar una columna agregada en la misma sentencia.
+    `ALTER TABLE avisos ADD COLUMN estado_previo VARCHAR(12) NULL`,
+    `ALTER TABLE avisos ADD COLUMN cerrado_por INT NULL`,
+    `CREATE INDEX avisos_cerrado_por ON avisos (cerrado_por)`,
   ],
 ];

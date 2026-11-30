@@ -5,7 +5,7 @@ services:
     name: smart-depot-reposicion
     runtime: node
     plan: free
-    region: oregon
+    region: virginia    # la más cercana a Argentina en el plan gratis; poné TiDB en AWS us-east-1 (también Virginia)
     buildCommand: npm ci --omit=dev
     startCommand: npm start
     healthCheckPath: /salud
