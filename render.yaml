@@ -1,0 +1,31 @@
+# Configuración para Render (plan gratis). Render la lee al crear el servicio con "New > Blueprint".
+# Las variables con `sync: false` se completan a mano en el panel de Render (son secretas).
+services:
+  - type: web
+    name: smart-depot-reposicion
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /salud
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22.21.0"
+      - key: TZ
+        value: America/Argentina/Buenos_Aires   # "hoy" en hora argentina (el servidor está en UTC)
+      - key: DB_CLIENTE
+        value: mysql
+      - key: MYSQL_URL                          # cadena de conexión de TiDB Cloud
+        sync: false
+      - key: MYSQL_SSL
+        value: "true"
+      - key: MYSQL_BASE
+        value: reposicion
+      - key: PANEL_USUARIO
+        sync: false
+      - key: PANEL_CLAVE
+        sync: false
+      - key: CRON_CLAVE
+        generateValue: true                     # Render inventa una clave aleatoria

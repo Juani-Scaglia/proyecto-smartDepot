@@ -1,0 +1,75 @@
+/* Tokens de diseño · Smart Depot
+   Única fuente de verdad de color, tipografía, radios y espacios.
+   Para cambiar la marca, se toca solo este archivo. */
+
+:root {
+  /* Marca (iguales en ambos temas) */
+  --violeta: #6527F9;
+  --violeta-hover: #7440FF;
+  --lima: #DAFF00;
+  --lima-hover: #E6FF4D;
+  --tinta-lima: #06092B;      /* texto sobre lima */
+  --lila: #8C86EE;
+
+  /* Tema oscuro (por defecto) */
+  --bg: #03082A;
+  --bg-2: #020620;
+  --superficie: #0F1656;
+  --superficie-2: #161E68;
+  --superficie-hover: #1A2375;
+  --linea: rgba(255, 255, 255, .12);
+  --linea-fuerte: rgba(255, 255, 255, .24);
+  --texto: #FFFFFF;
+  --texto-2: #C3C6EE;
+  --texto-3: #959BCB;
+  --eyebrow: var(--lima);
+  --foco: var(--lima);
+
+  --ok: #45E89A;
+  --alerta: #FFC14D;
+  --peligro: #FF6B86;
+  --info: #B7A6FF;
+
+  /* Tipografía */
+  --fuente: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --tracking-titulo: -.045em;
+
+  /* Forma */
+  --radio-s: 12px;
+  --radio-m: 18px;
+  --radio-l: 24px;
+  --radio-xl: 28px;
+  --pildora: 999px;
+  --sombra: 0 18px 50px -20px rgba(0, 0, 0, .55);
+
+  /* Espacio */
+  --gutter: clamp(16px, 4vw, 32px);
+  --ancho: 1240px;
+
+  --transicion: 160ms cubic-bezier(.2, .7, .3, 1);
+  color-scheme: dark;
+}
+
+/* Tema claro: elegido explícitamente */
+:root[data-theme="light"] {
+  --bg: #F4F3FC;
+  --bg-2: #EAE8F8;
+  --superficie: #FFFFFF;
+  --superficie-2: #EFEDFC;
+  --superficie-hover: #E6E3FA;
+  --linea: rgba(6, 9, 43, .12);
+  --linea-fuerte: rgba(6, 9, 43, .26);
+  --texto: #06092B;
+  --texto-2: #3C416C;
+  --texto-3: #5E6391;
+  --eyebrow: var(--violeta);
+  --foco: var(--violeta);
+
+  --ok: #0B7A45;
+  --alerta: #9A5B00;
+  --peligro: #C42144;
+  --info: #5B2BE0;
+
+  --sombra: 0 18px 40px -24px rgba(20, 16, 80, .35);
+  color-scheme: light;
+}

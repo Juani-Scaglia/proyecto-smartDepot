@@ -1,0 +1,178 @@
+/* Componentes reutilizables. Cada uno tiene un solo aspecto y un solo significado en todo el sistema. */
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 46px; padding: 0 22px; border-radius: var(--pildora);
+  border: 2px solid transparent; font-weight: 700; font-size: .95rem; letter-spacing: -.01em;
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: background var(--transicion), border-color var(--transicion), transform var(--transicion), color var(--transicion);
+}
+.btn:active { transform: scale(.97); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn--lima { background: var(--lima); color: var(--tinta-lima); }
+.btn--lima:hover { background: var(--lima-hover); }
+.btn--violeta { background: var(--violeta); color: #fff; }
+.btn--violeta:hover { background: var(--violeta-hover); }
+.btn--contorno { background: transparent; border-color: var(--linea-fuerte); color: var(--texto); }
+.btn--contorno:hover { border-color: var(--texto); }
+.btn--contorno-claro { background: transparent; border-color: rgba(255,255,255,.55); color: #fff; }
+.btn--contorno-claro:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+.btn--fantasma { background: transparent; color: var(--texto-2); padding: 0 12px; }
+.btn--fantasma:hover { color: var(--texto); background: var(--superficie-2); }
+.btn--peligro { background: transparent; color: var(--peligro); border-color: color-mix(in srgb, var(--peligro) 45%, transparent); }
+.btn--peligro:hover { background: color-mix(in srgb, var(--peligro) 12%, transparent); }
+.btn--chico { min-height: 38px; padding: 0 16px; font-size: .86rem; }
+.btn--wa { background: #25D366; color: #052E16; }
+.btn--wa:hover { background: #3BE07A; }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; transform: none; }
+.btn[aria-busy="true"] { cursor: progress; }
+.btn[aria-busy="true"]::after {
+  content: ''; width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent; animation: girar .7s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+.btn-icono {
+  display: inline-grid; place-items: center; width: 46px; height: 46px; flex: none;
+  border-radius: 50%; border: 1px solid var(--linea-fuerte); background: transparent; color: var(--texto);
+  cursor: pointer; transition: background var(--transicion), border-color var(--transicion);
+}
+.btn-icono:hover { background: var(--superficie-2); border-color: var(--texto-3); }
+.btn-icono svg { width: 20px; height: 20px; }
+
+/* Flechita circular de las tarjetas (como en "Reposición inteligente") */
+.flecha {
+  display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+  background: var(--lima); color: var(--tinta-lima); flex: none; transition: transform var(--transicion);
+}
+.flecha svg { width: 18px; height: 18px; }
+
+/* ---------- Chips de estado ---------- */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: var(--pildora);
+  font-size: .78rem; font-weight: 700; line-height: 1.2; white-space: nowrap;
+}
+.chip::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.chip--pide        { background: var(--lima); color: var(--tinta-lima); }
+.chip--avisado,
+.chip--enviado     { background: color-mix(in srgb, var(--info) 18%, transparent); color: var(--info); }
+.chip--por_avisar,
+.chip--pospuesto   { background: color-mix(in srgb, var(--alerta) 16%, transparent); color: var(--alerta); }
+.chip--atrasado    { background: color-mix(in srgb, var(--peligro) 16%, transparent); color: var(--peligro); }
+.chip--ok          { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); }
+.chip--aprendiendo,
+.chip--cerrado     { background: var(--superficie-2); color: var(--texto-2); }
+.chip--neutro      { background: #fff; color: var(--tinta-lima); }
+.chip--neutro::before { display: none; }
+
+/* ---------- Tarjetas ---------- */
+.tarjeta {
+  position: relative; overflow: hidden; border-radius: var(--radio-xl);
+  background: var(--superficie); border: 1px solid var(--linea); padding: clamp(22px, 3vw, 32px);
+}
+.tarjeta--violeta { background: var(--violeta); color: #fff; border-color: transparent; }
+.tarjeta--lima { background: var(--lima); color: var(--tinta-lima); border-color: transparent; }
+.tarjeta--lila { background: var(--lila); color: var(--tinta-lima); border-color: transparent; }
+
+/* Número gigante cortado en el borde (el "01 02 03" del diseño) */
+.numeral {
+  position: absolute; right: -.04em; bottom: -.26em; font-size: clamp(6rem, 11vw, 8.5rem);
+  font-weight: 300; line-height: 1; letter-spacing: -.06em; pointer-events: none; user-select: none;
+}
+
+/* ---------- Pestañas (como las de los packs) ---------- */
+.pestanas { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-top: 6px; }
+.pestanas::-webkit-scrollbar { display: none; }
+.pestana {
+  display: inline-flex; align-items: baseline; gap: 10px; flex: none;
+  padding: 14px 22px; border: 0; cursor: pointer; font-weight: 700; font-size: .98rem;
+  border-radius: var(--radio-m) var(--radio-m) 0 0; background: var(--superficie); color: var(--texto);
+  transition: background var(--transicion);
+}
+.pestana:hover { background: var(--superficie-hover); }
+.pestana small { font-size: .76rem; font-weight: 800; color: var(--texto-3); }
+.pestana[aria-selected="true"] { background: var(--violeta); color: #fff; padding-block: 16px 14px; margin-top: -2px; }
+.pestana[aria-selected="true"] small { color: var(--lima); }
+.panel-pestana {
+  background: var(--violeta); color: #fff; border-radius: 0 var(--radio-xl) var(--radio-xl) var(--radio-xl);
+  padding: clamp(18px, 3vw, 32px); min-height: 220px;
+}
+
+/* ---------- Formularios ---------- */
+.campo { display: grid; gap: 7px; }
+.campo + .campo { margin-top: 14px; }
+.campo label, .campo .etiqueta { font-size: .86rem; font-weight: 700; color: var(--texto); }
+.campo .opcional { font-weight: 500; color: var(--texto-3); }
+.input {
+  width: 100%; min-height: 48px; padding: 0 16px; border-radius: var(--radio-s);
+  background: var(--bg); border: 1.5px solid var(--linea-fuerte); color: var(--texto);
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+select.input { appearance: none; padding-right: 42px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23959BCB' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; background-size: 18px; }
+.input::placeholder { color: var(--texto-3); }
+.input:hover { border-color: var(--texto-3); }
+.input:focus { outline: none; border-color: var(--foco); box-shadow: 0 0 0 3px color-mix(in srgb, var(--foco) 30%, transparent); }
+.input[aria-invalid="true"] { border-color: var(--peligro); }
+.ayuda-campo { font-size: .8rem; color: var(--texto-3); }
+.error-campo { font-size: .82rem; font-weight: 600; color: var(--peligro); display: flex; gap: 6px; align-items: start; }
+.error-campo::before { content: '!'; display: inline-grid; place-items: center; flex: none; width: 17px; height: 17px; border-radius: 50%; background: var(--peligro); color: #fff; font-size: .7rem; font-weight: 800; margin-top: 1px; }
+.fila-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fila-campos .campo + .campo { margin-top: 0; }
+.alerta-form {
+  padding: 12px 14px; border-radius: var(--radio-s); font-size: .88rem; font-weight: 600;
+  background: color-mix(in srgb, var(--peligro) 14%, transparent); color: var(--peligro); margin-bottom: 14px;
+}
+
+/* ---------- Diálogos ---------- */
+dialog {
+  width: min(520px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--linea);
+  border-radius: var(--radio-xl); background: var(--superficie); color: var(--texto); box-shadow: var(--sombra);
+}
+dialog[open] { animation: aparecer 180ms ease-out; }
+dialog::backdrop { background: rgba(2, 5, 25, .72); backdrop-filter: blur(4px); }
+dialog.ancho { width: min(880px, calc(100% - 32px)); }
+.dialogo__cab { display: flex; justify-content: space-between; align-items: start; gap: 16px; padding: 26px 26px 6px; }
+.dialogo__cab h2 { font-size: 1.6rem; font-weight: 800; letter-spacing: -.035em; line-height: 1.1; margin-top: 8px; }
+.dialogo__cuerpo { padding: 16px 26px 26px; }
+.dialogo__pie { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+
+/* ---------- Avisos emergentes (toasts) ---------- */
+.toasts { position: fixed; left: 16px; bottom: 16px; z-index: 60; display: grid; gap: 10px; width: min(440px, calc(100% - 32px)); }
+.toast {
+  display: flex; align-items: center; gap: 14px; padding: 14px 14px 14px 18px; border-radius: var(--radio-m);
+  background: #FFFFFF; color: var(--tinta-lima); box-shadow: var(--sombra); font-weight: 600; font-size: .92rem;
+  animation: aparecer 200ms ease-out;
+}
+.toast__icono { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--lima); }
+.toast__icono svg { width: 15px; height: 15px; }
+.toast--error .toast__icono { background: #FFD3DC; color: #B0143A; }
+.toast__texto { flex: 1; line-height: 1.4; }
+.toast__accion { border: 0; background: var(--violeta); color: #fff; font-weight: 700; padding: 8px 14px; border-radius: var(--pildora); cursor: pointer; flex: none; }
+.toast__accion:hover { background: var(--violeta-hover); }
+.toast__cerrar { border: 0; background: transparent; cursor: pointer; color: #5E6391; padding: 4px; border-radius: 50%; display: grid; flex: none; }
+.toast__cerrar svg { width: 16px; height: 16px; }
+
+/* ---------- Barra de ciclo ---------- */
+.ciclo { display: grid; gap: 8px; }
+.ciclo__barra { position: relative; height: 10px; border-radius: var(--pildora); background: var(--superficie-2); overflow: hidden; }
+.ciclo__relleno { position: absolute; inset: 0 auto 0 0; border-radius: var(--pildora); background: var(--ok); transition: width 500ms ease; }
+.ciclo__marca { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--texto); opacity: .55; }
+.ciclo--alerta .ciclo__relleno { background: var(--alerta); }
+.ciclo--peligro .ciclo__relleno { background: var(--peligro); }
+.ciclo--info .ciclo__relleno { background: var(--info); }
+.ciclo--pide .ciclo__relleno { background: var(--lima); }
+.ciclo__leyenda { display: flex; justify-content: space-between; font-size: .8rem; color: var(--texto-3); }
+
+/* ---------- Estado vacío ---------- */
+.vacio { text-align: center; padding: 40px 20px; display: grid; justify-items: center; gap: 10px; }
+.vacio h3 { font-size: 1.25rem; font-weight: 800; letter-spacing: -.03em; }
+.vacio p { color: inherit; opacity: .82; max-width: 46ch; }
+.vacio .btn { margin-top: 8px; }
+
+/* ---------- Esqueleto de carga ---------- */
+.esqueleto { border-radius: var(--radio-l); background: linear-gradient(100deg, var(--superficie) 40%, var(--superficie-2) 50%, var(--superficie) 60%); background-size: 300% 100%; animation: brillar 1.2s linear infinite; min-height: 180px; }
+@keyframes brillar { to { background-position: -100% 0; } }
