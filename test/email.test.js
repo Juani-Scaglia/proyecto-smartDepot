@@ -39,7 +39,7 @@ test('al generarse un aviso sale el mail automático por Gmail, con el link de r
   assert.equal(body.clave, 'clave-falsa');
   assert.equal(body.para, 'escuela@mail.com');
   assert.equal(body.remitenteNombre, 'Smart Depot');
-  assert.match(body.asunto, /¿Te enviamos Hojas\?/);
+  assert.match(body.asunto, /¿Cómo venís de Hojas\?/);
   const a = await avisoDe(conEmail);
   assert.ok(body.html.includes(`https://smartdepot.test/r/${a.token}`));
   assert.ok(body.texto.includes(`https://smartdepot.test/r/${a.token}`));
@@ -73,9 +73,9 @@ test('el contenido del mail escapa los datos (no se puede inyectar HTML)', () =>
   const { html, asunto } = armarEmail({ cliente: '<script>x</script>', producto: 'Hojas & "más"', promedioDias: 14.4, ultimaCompra: '2026-09-11', token: 'abc' });
   assert.ok(!html.includes('<script>x</script>'));
   assert.ok(html.includes('&lt;script&gt;'));
-  assert.ok(html.includes('14 días'));
-  assert.ok(html.includes('11/09/2026'));
-  assert.equal(asunto, '¿Te enviamos Hojas & "más"?');
+  assert.ok(html.includes("¿Cómo venís de Hojas &amp; &quot;más&quot;?"));
+  assert.ok(html.includes('11/09'));
+  assert.equal(asunto, '¿Cómo venís de Hojas & "más"?');
 });
 
 test('si Google devuelve una página en vez del script (permisos mal puestos), queda un error que se entiende', async () => {

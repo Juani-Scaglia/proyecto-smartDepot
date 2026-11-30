@@ -12,7 +12,7 @@ export const SITUACION = {
 };
 
 export const PESTANAS = [
-  { id: 'pide', texto: 'Para preparar', vacio: ['Nada para preparar.', 'Cuando un cliente responda “Sí, envíenme”, su pedido aparece acá.'] },
+  { id: 'pide', texto: 'Para preparar', vacio: ['Nada para preparar.', 'Cuando un cliente responda “Sí, mandame”, su pedido aparece acá.'] },
   { id: 'enviado', texto: 'Esperando respuesta', vacio: ['Nadie pendiente de responder.', 'Los avisos enviados que todavía no tienen respuesta aparecen acá.'] },
   { id: 'pospuesto', texto: 'Todavía tienen', vacio: ['Nadie pospuso.', 'Si un cliente responde “Todavía tengo”, le volvemos a preguntar en unos días.'] },
   { id: 'cerrado', texto: 'Resueltos', vacio: ['Sin historial todavía.', 'Los avisos quedan resueltos cuando el cliente vuelve a comprar.'] },
@@ -53,7 +53,7 @@ export function hero(S) {
     accion = `<button class="btn btn--lima" type="button" data-accion="nueva-compra">Registrar compra ${icono('flecha')}</button>`;
   } else if (pide) {
     titulo = `Tenés ${plural(pide, 'pedido', 'pedidos')} para preparar<span class="punto">.</span>`;
-    texto = `${pide === 1 ? 'Un cliente respondió' : 'Algunos clientes respondieron'} “Sí, envíenme”. Cuando lo entregues, marcalo y arranca su próximo ciclo.`;
+    texto = `${pide === 1 ? 'Un cliente respondió' : 'Algunos clientes respondieron'} “Sí, mandame”. Cuando lo entregues, marcalo y arranca su próximo ciclo.`;
     accion = `<button class="btn btn--lima" type="button" data-accion="ir-pestana" data-pestana="pide">Ver pedidos ${icono('flecha')}</button>`;
   } else if (porAvisar) {
     titulo = `${plural(porAvisar, 'cliente está', 'clientes están')} por quedarse sin<span class="punto">.</span>`;
@@ -90,7 +90,7 @@ export function stats(S) {
   const porAvisar = contar(e, 'por_avisar', 'atrasado');
   const atrasados = contar(e, 'atrasado');
   return [
-    tarjeta('tarjeta--lima', 'Para preparar', contar(e, 'pide'), 'pedidos confirmados por el cliente', 'Respondieron “Sí, envíenme”', 'data-accion="ir-pestana" data-pestana="pide"'),
+    tarjeta('tarjeta--lima', 'Para preparar', contar(e, 'pide'), 'pedidos confirmados por el cliente', 'Respondieron “Sí, mandame”', 'data-accion="ir-pestana" data-pestana="pide"'),
     tarjeta('', 'Esperando', contar(e, 'avisado'), 'avisos sin respuesta', 'Podés marcarlos a mano', 'data-accion="ir-pestana" data-pestana="enviado"'),
     tarjeta('', 'Por avisar', porAvisar, 'clientes por quedarse sin', atrasados ? `${plural(atrasados, 'atrasado', 'atrasados')}` : 'Salen en la próxima revisión', 'data-accion="ir-filtro" data-filtro="atencion"'),
     tarjeta('tarjeta--lila', 'Tranquilos', contar(e, 'ok'), 'con stock según su ritmo', `${plural(contar(e, 'aprendiendo'), 'aprendiendo', 'aprendiendo')}`, 'data-accion="ir-filtro" data-filtro="ok"'),
@@ -336,12 +336,12 @@ export function pestanasPedidos(S) {
 function linkPedido(p) {
   const numero = String(p.telefono ?? '').replace(/\D/g, '');
   if (!numero) return null;
-  const pack = `el Pack ${p.oferta_nombre}${p.cantidad > 1 ? ` (x${p.cantidad})` : ''}`;
+  const pack = `Pack ${p.oferta_nombre}${p.cantidad > 1 ? ` (x${p.cantidad})` : ''}`;
   const mensaje = {
-    pendiente: `¡Hola ${p.cliente}! Te escribimos de Smart Depot. Recibimos tu pedido de ${pack}. ¿Coordinamos la entrega? ¿Qué día y horario te queda cómodo?`,
-    entregado: `¡Hola ${p.cliente}! Te escribimos de Smart Depot. ¿Te llegó bien ${pack}? Cualquier cosa que necesites, avisanos. ¡Gracias por tu compra!`,
-    cancelado: `¡Hola ${p.cliente}! Te escribimos de Smart Depot por tu pedido de ${pack}, que quedó cancelado. ¿Lo querés retomar o necesitás otra cosa?`,
-  }[p.estado] ?? `¡Hola ${p.cliente}! Te escribimos de Smart Depot por tu pedido de ${pack}.`;
+    pendiente: `¡Hola ${p.cliente}! 👋 Te escribo de Smart Depot, ya tenemos tu pedido del ${pack}. ¿Qué día y a qué hora te queda bien que te lo llevemos?`,
+    entregado: `¡Hola ${p.cliente}! ¿Llegó todo bien con el ${pack}? Cualquier cosa me avisás. ¡Gracias por elegirnos!`,
+    cancelado: `¡Hola ${p.cliente}! Vi que se canceló tu pedido del ${pack}. ¿Pasó algo? Si lo querés retomar o necesitás otra cosa, avisame.`,
+  }[p.estado] ?? `¡Hola ${p.cliente}! Te escribo de Smart Depot por tu pedido del ${pack}.`;
   return `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
 }
 

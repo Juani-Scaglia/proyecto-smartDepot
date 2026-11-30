@@ -46,14 +46,14 @@ function plantilla(titulo, cuerpo) {
 export function paginaPregunta(a) {
   if (a.estado === 'cerrado') return paginaCerrado();
   const yaPidio = a.estado === 'pide';
-  return plantilla('¿Te enviamos?', `
+  return plantilla('¿Te mandamos?', `
   <section class="tarjeta" aria-labelledby="t">
     <p class="eyebrow">Reposición · ${esc(a.producto)}</p>
-    <h1 id="t">Hola ${esc(a.cliente)}, ¿te enviamos ${esc(a.producto)}?</h1>
-    <p>Tu última compra fue el ${fecha(a.ciclo)} y, por cómo venís comprando, se te debe estar por terminar.</p>
+    <h1 id="t">¿Te mandamos ${esc(a.producto)}?</h1>
+    <p>¡Hola ${esc(a.cliente)}! La última vez llevaste el ${fecha(a.ciclo)} y, por cómo lo venís usando, ya te debe estar quedando poco.</p>
     ${yaPidio ? '<p class="nota"><b>Ya nos pediste el envío.</b> Si cambiaste de idea, elegí otra opción.</p>' : ''}
     <form method="post" class="acciones">
-      <button class="si" name="r" value="si">Sí, envíenme</button>
+      <button class="si" name="r" value="si">Sí, mandame</button>
       <button class="no" name="r" value="no">Todavía tengo</button>
     </form>
   </section>`);
@@ -65,10 +65,10 @@ export function paginaRespondida(a) {
   return plantilla('¡Listo!', `
   <section class="tarjeta" aria-labelledby="t" role="status">
     <p class="eyebrow">Respuesta recibida</p>
-    <h1 id="t">${si ? '¡Listo! Lo preparamos.' : '¡Gracias por avisar!'}</h1>
+    <h1 id="t">${si ? '¡Listo! Ya te lo preparamos.' : '¡Dale, gracias por avisar!'}</h1>
     <p>${si
-      ? `Te vamos a enviar <b>${esc(a.producto)}</b>. En breve nos comunicamos para coordinar la entrega.`
-      : 'Te volvemos a consultar en unos días. No tenés que hacer nada más.'}</p>
+      ? `Te mandamos <b>${esc(a.producto)}</b>. Te escribimos en un rato para coordinar la entrega.`
+      : 'Te vuelvo a preguntar en unos días. No tenés que hacer nada más.'}</p>
     <form method="get"><button class="cambiar">Me equivoqué, cambiar respuesta</button></form>
     <span class="num" aria-hidden="true">${si ? '✓' : '··'}</span>
   </section>`);

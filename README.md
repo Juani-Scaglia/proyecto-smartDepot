@@ -7,7 +7,7 @@ Aprende cada cuánto te compra cada cliente cada producto y le avisa **antes** d
 1. Un cliente compra (ej. *Media hoja*) → arranca el contador.
 2. Vuelve a comprar *Media hoja* → se calcula cuánto tardó. Con cada compra se actualiza el promedio (se usan los últimos 6 intervalos, así se adapta si cambia el ritmo).
 3. Al **75 % del ciclo** (si compra cada 2 semanas, a la semana y media) se le manda un mensaje con un link.
-4. El cliente abre el link y toca **"Sí, envíenme"** (aparece en el panel como *pedido para preparar*) o **"Todavía tengo"** (se le vuelve a preguntar en 3 días, máximo 3 avisos por ciclo).
+4. El cliente abre el link y toca **"Sí, mandame"** (aparece en el panel como *pedido para preparar*) o **"Todavía tengo"** (se le vuelve a preguntar en 3 días, máximo 3 avisos por ciclo).
 5. Al marcar **Entregado**, o si vuelve a comprar por su cuenta, se cierra el ciclo y arranca el siguiente.
 
 ## Páginas y permisos

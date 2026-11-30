@@ -22,7 +22,7 @@ Este documento muestra, regla por regla, **qué se hizo y dónde se ve** en el p
 ### 2. Coincidencia entre el sistema y el mundo real
 - Lenguaje del negocio y en rioplatense: "Quiere reponer", "Todavía tiene", "Se acaba", "Registrar compra", "Marcar entregado".
 - Fechas cortas y naturales ("19 nov"); la fecha completa aparece al pasar el mouse.
-- El cliente ve dos opciones humanas: **"Sí, envíenme" / "Todavía tengo"**.
+- El cliente ve dos opciones humanas: **"Sí, mandame" / "Todavía tengo"**.
 - El orden de las pestañas sigue el flujo real: preparar → esperando → pospuestos → resueltos.
 
 ### 3. Control y libertad del usuario

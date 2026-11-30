@@ -16,6 +16,7 @@ export class ErrorUsuario extends Error {
 }
 
 const fechaLegible = (f) => f.split('-').reverse().join('/');
+const diaMes = (f) => f.slice(5).split('-').reverse().join('/');   // '2026-11-23' → '23/11' (en los mensajes, sin año)
 const idValido = (v) => Number.isInteger(Number(v)) && Number(v) > 0;
 const ahora = () => new Date().toISOString();
 
@@ -216,9 +217,16 @@ export async function estado(hoy = hoyISO()) {
 
 function armarMensaje(e, token) {
   const link = `${config.baseUrl}/r/${token}`;
-  return `Hola ${e.cliente}! 👋 Vimos que nos comprás ${e.producto} más o menos cada ${Math.round(e.promedioDias)} días ` +
-    `y tu última compra fue el ${fechaLegible(e.ultimaCompra)}. ¿Te estás por quedar sin? ` +
-    `¿Querés que te enviemos ${e.producto}?\nRespondé acá: ${link}`;
+  // Escrito como lo mandaría alguien del negocio, no un sistema. "¿Cómo venís de X?" funciona con cualquier producto.
+  return [
+    `¡Hola ${e.cliente}! 👋 ¿Cómo venís de ${e.producto}?`,
+    `La última vez llevaste el ${diaMes(e.ultimaCompra)} y, por cómo lo venís usando, ya te debe estar quedando poco.`,
+    '',
+    `¿Te mandamos? Confirmalo con un toque acá 👉 ${link}`,
+    'O respondeme este mensaje y lo coordinamos.',
+    '',
+    'Smart Depot',
+  ].join('\n');
 }
 
 /** Manda el aviso (mail automático; WhatsApp queda listo en el panel) y guarda cómo salió el mail. */

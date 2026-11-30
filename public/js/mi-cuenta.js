@@ -30,9 +30,9 @@ function pintar() {
 
   $('#preguntas').innerHTML = preguntas.map((a) => `
     <div class="pregunta-aviso">
-      <p>¿Te enviamos ${esc(a.producto)}?</p>
+      <p>¿Te mandamos ${esc(a.producto)}?</p>
       <div>
-        <button class="btn btn--lima btn--chico" type="button" data-accion="responder" data-id="${a.id}" data-respuesta="si">Sí, envíenme</button>
+        <button class="btn btn--lima btn--chico" type="button" data-accion="responder" data-id="${a.id}" data-respuesta="si">Sí, mandame</button>
         <button class="btn btn--contorno-claro btn--chico" type="button" data-accion="responder" data-id="${a.id}" data-respuesta="no">Todavía tengo</button>
       </div>
     </div>`).join('');

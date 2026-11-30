@@ -82,7 +82,7 @@ function render() {
 
   const cfg = S.sistema.config;
   $('#umbral-txt').textContent = `${Math.round(cfg.umbral * 100)}%`;
-  $('#ayuda-paso3').textContent = `Al ${Math.round(cfg.umbral * 100)}% del ciclo le llega un link: “Sí, envíenme” o “Todavía tengo”.`;
+  $('#ayuda-paso3').textContent = `Al ${Math.round(cfg.umbral * 100)}% del ciclo le llega un link: “Sí, mandame” o “Todavía tengo”.`;
   $('#pie-config').innerHTML = `
     <li>Aviso al ${Math.round(cfg.umbral * 100)}% del ciclo</li>
     <li>Si dice “todavía tengo”, repregunta a los ${plural(cfg.posponerDias, 'día', 'días')}</li>
