@@ -101,3 +101,95 @@ export const mysql = [
     `CREATE INDEX avisos_cerrado_por ON avisos (cerrado_por)`,
   ],
 ];
+
+// ---------------------------------------------------------------------------
+// 3 · tienda: cuentas de clientes, ofertas (packs) y pedidos
+// ---------------------------------------------------------------------------
+const PACKS = [
+  { nombre: 'Home Office', descuento: 25, para: 'Quien trabaja desde casa', destacado: 1,
+    items: ['2 resmas A4 75 g', '1 cartucho de tinta negro + 1 color', 'Set de 5 lapiceras', '4 resaltadores', 'Block de notas adhesivas', 'Organizador de escritorio'] },
+  { nombre: 'Estudiante', descuento: 20, para: 'Secundaria y universidad', destacado: 0,
+    items: ['1 resma A4 75 g', 'Carpeta N° 3 con 100 hojas', 'Set de 10 lapiceras', '4 resaltadores', 'Cuaderno universitario', 'Cartuchera'] },
+  { nombre: 'Oficina Chica', descuento: 30, para: 'Equipos de hasta 10 personas', destacado: 0,
+    items: ['5 resmas A4 75 g', '1 toner compatible', '10 biblioratos', 'Broches N° 10 ×5000', 'Abrochadora', 'Set de 20 lapiceras'] },
+  { nombre: 'Impresión Total', descuento: 28, para: 'Quien imprime mucho', destacado: 0,
+    items: ['10 resmas A4 75 g', '2 toner compatibles', '1 cartucho de tinta color', '1 resma A4 90 g'] },
+  { nombre: 'Creativo', descuento: 22, para: 'Diseño, arte y manualidades', destacado: 0,
+    items: ['Block de hojas canson', 'Set de 24 fibras', 'Set de 12 marcadores', 'Tijera y cutter', 'Cinta de papel', 'Pegamento en barra'] },
+];
+const txt = (s) => `'${String(s).replace(/'/g, "''")}'`;
+const sembrarPacks = PACKS.map((p, i) =>
+  `INSERT INTO ofertas (nombre, descuento, para, items, destacado, activa, orden)
+   VALUES (${txt(p.nombre)}, ${p.descuento}, ${txt(p.para)}, ${txt(JSON.stringify(p.items))}, ${p.destacado}, 1, ${i + 1})`);
+
+sqlite.push([
+  `CREATE TABLE IF NOT EXISTS cuentas (
+    id          INTEGER PRIMARY KEY,
+    cliente_id  INTEGER NOT NULL UNIQUE REFERENCES clientes(id) ON DELETE CASCADE,
+    email       TEXT NOT NULL UNIQUE,
+    clave_hash  TEXT NOT NULL,
+    creada      TEXT NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS ofertas (
+    id        INTEGER PRIMARY KEY,
+    nombre    TEXT NOT NULL,
+    descuento INTEGER NOT NULL DEFAULT 0,
+    para      TEXT,
+    items     TEXT NOT NULL,
+    destacado INTEGER NOT NULL DEFAULT 0,
+    activa    INTEGER NOT NULL DEFAULT 1,
+    orden     INTEGER NOT NULL DEFAULT 0
+  )`,
+  `CREATE TABLE IF NOT EXISTS pedidos (
+    id            INTEGER PRIMARY KEY,
+    cliente_id    INTEGER NOT NULL REFERENCES clientes(id) ON DELETE CASCADE,
+    oferta_id     INTEGER,
+    oferta_nombre TEXT NOT NULL,
+    cantidad      INTEGER NOT NULL DEFAULT 1,
+    nota          TEXT,
+    estado        TEXT NOT NULL DEFAULT 'pendiente',
+    creado        TEXT NOT NULL,
+    actualizado   TEXT,
+    compra_id     INTEGER
+  )`,
+  `CREATE INDEX IF NOT EXISTS pedidos_cliente ON pedidos(cliente_id)`,
+  ...sembrarPacks,
+]);
+
+mysql.push([
+  `CREATE TABLE IF NOT EXISTS cuentas (
+    id          INT AUTO_INCREMENT PRIMARY KEY,
+    cliente_id  INT NOT NULL,
+    email       VARCHAR(190) NOT NULL,
+    clave_hash  VARCHAR(200) NOT NULL,
+    creada      VARCHAR(30) NOT NULL,
+    UNIQUE KEY cuentas_cliente (cliente_id),
+    UNIQUE KEY cuentas_email (email),
+    CONSTRAINT cuentas_cliente_fk FOREIGN KEY (cliente_id) REFERENCES clientes(id) ON DELETE CASCADE
+  ) ${TABLA}`,
+  `CREATE TABLE IF NOT EXISTS ofertas (
+    id        INT AUTO_INCREMENT PRIMARY KEY,
+    nombre    VARCHAR(100) NOT NULL,
+    descuento INT NOT NULL DEFAULT 0,
+    para      VARCHAR(150) NULL,
+    items     TEXT NOT NULL,
+    destacado INT NOT NULL DEFAULT 0,
+    activa    INT NOT NULL DEFAULT 1,
+    orden     INT NOT NULL DEFAULT 0
+  ) ${TABLA}`,
+  `CREATE TABLE IF NOT EXISTS pedidos (
+    id            INT AUTO_INCREMENT PRIMARY KEY,
+    cliente_id    INT NOT NULL,
+    oferta_id     INT NULL,
+    oferta_nombre VARCHAR(100) NOT NULL,
+    cantidad      INT NOT NULL DEFAULT 1,
+    nota          VARCHAR(500) NULL,
+    estado        VARCHAR(12) NOT NULL DEFAULT 'pendiente',
+    creado        CHAR(10) NOT NULL,
+    actualizado   VARCHAR(30) NULL,
+    compra_id     INT NULL,
+    KEY pedidos_cliente (cliente_id),
+    CONSTRAINT pedidos_cliente_fk FOREIGN KEY (cliente_id) REFERENCES clientes(id) ON DELETE CASCADE
+  ) ${TABLA}`,
+  ...sembrarPacks,
+]);

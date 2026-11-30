@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Mi cuenta · Smart Depot</title>
+  <meta name="robots" content="noindex">
+  <script>try { const t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/componentes.css">
+  <link rel="stylesheet" href="/css/panel.css">
+  <link rel="stylesheet" href="/css/tienda.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="topbar" id="topbar">
+    <div class="contenedor topbar__in">
+      <a class="marca" href="/" aria-label="Smart Depot, ir a la tienda">
+        <svg aria-hidden="true"><use href="/img/iconos.svg#i-logo"/></svg> Smart Depot
+      </a>
+      <nav class="nav-pildora" aria-label="Secciones de tu cuenta">
+        <a href="#resumen" aria-current="true">Inicio</a>
+        <a href="#mis-pedidos">Mis pedidos</a>
+        <a href="#mi-ritmo">Mi consumo</a>
+        <a href="/#ofertas">Ofertas</a>
+      </nav>
+      <div class="topbar__acc">
+        <button class="btn-icono" type="button" id="btn-tema" aria-label="Cambiar tema"></button>
+        <button class="btn btn--contorno" type="button" data-accion="salir"><svg aria-hidden="true"><use href="/img/iconos.svg#i-salir"/></svg> Salir</button>
+      </div>
+    </div>
+    <div class="progreso-global" aria-hidden="true"></div>
+  </header>
+
+  <main id="contenido" class="contenedor" tabindex="-1">
+    <section id="resumen" class="bento" aria-labelledby="hola">
+      <div class="tarjeta tarjeta--violeta hero">
+        <p class="eyebrow">Tu cuenta</p>
+        <h1 id="hola">Hola<span class="punto">.</span></h1>
+        <p class="hero__texto" id="hola-texto">&nbsp;</p>
+        <div id="preguntas"></div>
+        <div class="hero__acciones">
+          <a class="btn btn--lima" href="/#ofertas">Ver ofertas <svg aria-hidden="true"><use href="/img/iconos.svg#i-flecha"/></svg></a>
+        </div>
+      </div>
+      <div id="mis-stats" style="display:contents">
+        <div class="esqueleto stat"></div><div class="esqueleto stat"></div>
+      </div>
+    </section>
+
+    <section id="mis-pedidos" aria-labelledby="titulo-pedidos">
+      <div class="seccion__cab">
+        <div>
+          <p class="eyebrow">Mis pedidos</p>
+          <h2 class="titulo-seccion" id="titulo-pedidos">Lo que pediste.</h2>
+        </div>
+        <p class="bajada">Después de pedir te contactamos para coordinar precio y entrega. Mientras esté pendiente, lo podés cancelar.</p>
+      </div>
+      <div class="grilla-pedidos" id="lista-pedidos" aria-live="polite"></div>
+    </section>
+
+    <section id="mi-ritmo" aria-labelledby="titulo-ritmo">
+      <div class="seccion__cab">
+        <div>
+          <p class="eyebrow">Mi consumo</p>
+          <h2 class="titulo-seccion" id="titulo-ritmo">Cada cuánto<br>comprás.</h2>
+        </div>
+        <p class="bajada">Con dos compras del mismo producto aprendemos tu ritmo, y te escribimos antes de que te quedes sin.</p>
+      </div>
+      <div class="grilla-ritmo" id="lista-ritmo"></div>
+    </section>
+
+    <section id="mis-datos" aria-labelledby="titulo-datos">
+      <div class="tarjeta datos">
+        <p class="eyebrow">Mis datos</p>
+        <h2 id="titulo-datos" style="font-size:1.4rem;font-weight:800;letter-spacing:-.03em;margin:8px 0 20px">Así te contactamos.</h2>
+        <dl id="datos"></dl>
+        <p class="ayuda-campo" style="margin-top:18px">¿Algún dato está mal? Escribinos y lo corregimos.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script type="module" src="/js/mi-cuenta.js"></script>
+</body>
+</html>

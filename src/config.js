@@ -40,9 +40,13 @@ export const config = {
   posponerDias: num(env.POSPONER_DIAS, 3),  // si dice "todavía tengo", reintentar en N días
   maxIntentos: num(env.MAX_INTENTOS, 3),    // avisos máximos por ciclo
   revisarCadaMin: num(env.REVISAR_CADA_MIN, 60),
-  // Si se definen, el panel pide usuario y clave (la página del cliente /r/... queda pública).
-  panelUsuario: env.PANEL_USUARIO ?? '',
-  panelClave: env.PANEL_CLAVE ?? '',
+  // Cuenta de administrador (dueño del negocio). Sin estas variables nadie puede entrar al panel.
+  admin: {
+    usuario: (env.ADMIN_USUARIO || env.PANEL_USUARIO || '').trim(),
+    clave: env.ADMIN_CLAVE || env.PANEL_CLAVE || '',
+  },
+  // Firma las cookies de sesión. Tiene que ser larga, aleatoria y secreta.
+  sesionSecreto: env.SESION_SECRETO ?? '',
 
   db: {
     cliente: (env.DB_CLIENTE || 'sqlite').toLowerCase(),   // 'sqlite' | 'mysql'

@@ -5,7 +5,7 @@ export const $$ = (sel, raiz = document) => [...raiz.querySelectorAll(sel)];
 
 export const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-export const icono = (nombre) => `<svg aria-hidden="true"><use href="#i-${nombre}"/></svg>`;
+export const icono = (nombre) => `<svg aria-hidden="true"><use href="/img/iconos.svg#i-${nombre}"/></svg>`;
 
 // ---------- Fechas ----------
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];

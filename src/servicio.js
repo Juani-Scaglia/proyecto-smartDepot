@@ -27,7 +27,9 @@ export const sistema = async () => ({ config: configPublica(), ultimaRevision, h
 
 export const listarClientes = () => db.todos(`
   SELECT c.id, c.nombre, c.telefono, c.email,
-         (SELECT COUNT(*) FROM compras co WHERE co.cliente_id = c.id AND co.borrada IS NULL) AS compras
+         (SELECT COUNT(*) FROM compras co WHERE co.cliente_id = c.id AND co.borrada IS NULL) AS compras,
+         (SELECT COUNT(*) FROM cuentas cu WHERE cu.cliente_id = c.id) AS cuenta,
+         (SELECT COUNT(*) FROM pedidos pe WHERE pe.cliente_id = c.id) AS pedidos
   FROM clientes c ORDER BY LOWER(c.nombre)`);
 
 export async function crearCliente({ nombre, telefono, email } = {}) {
@@ -56,6 +58,8 @@ export async function borrarCliente(id) {
   if (!c) throw new ErrorUsuario('Ese cliente ya no existe.');
   const { n } = await db.uno('SELECT COUNT(*) AS n FROM compras WHERE cliente_id = ? AND borrada IS NULL', [id]);
   if (n) throw new ErrorUsuario(`${c.nombre} tiene ${n} compra(s) registradas; borralas primero para no perder su historial.`);
+  if (await db.uno('SELECT id FROM cuentas WHERE cliente_id = ?', [id])) throw new ErrorUsuario(`${c.nombre} tiene una cuenta en la tienda; no se puede quitar desde acá.`);
+  if (await db.uno('SELECT id FROM pedidos WHERE cliente_id = ?', [id])) throw new ErrorUsuario(`${c.nombre} tiene pedidos de la tienda; no se puede quitar.`);
   await db.ejecutar('DELETE FROM clientes WHERE id = ?', [id]);
   return { ok: true };
 }

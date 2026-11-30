@@ -10,6 +10,21 @@ Aprende cada cuánto te compra cada cliente cada producto y le avisa **antes** d
 4. El cliente abre el link y toca **"Sí, envíenme"** (aparece en el panel como *pedido para preparar*) o **"Todavía tengo"** (se le vuelve a preguntar en 3 días, máximo 3 avisos por ciclo).
 5. Al marcar **Entregado**, o si vuelve a comprar por su cuenta, se cierra el ciclo y arranca el siguiente.
 
+## Páginas y permisos
+
+| Página | Quién | Qué puede hacer |
+|---|---|---|
+| `/` Tienda | Cualquiera | Ver las ofertas (packs) y cómo funciona. Para pedir, tiene que tener cuenta. |
+| `/ingresar` | Cualquiera | Iniciar sesión o crear una cuenta de cliente. |
+| `/mi-cuenta` | Cliente | Ver **solo lo suyo**: sus pedidos (y cancelarlos), cada cuánto compra, y responder si quiere reponer. |
+| `/panel` | Admin | Todo: pedidos de la tienda, avisos, clientes, compras y edición de ofertas. |
+| `/r/…` | El cliente que recibió el link | Responder un aviso sin iniciar sesión. |
+
+- El admin entra con `PANEL_USUARIO` / `PANEL_CLAVE`. Los clientes, con su email y la contraseña que eligieron.
+- Contraseñas cifradas con scrypt; sesión en cookie firmada (`SESION_SECRETO`), `HttpOnly` y `SameSite=Lax`.
+- Protección contra CSRF, límite de 8 intentos de login cada 15 minutos y mensajes de error que no revelan si un usuario existe.
+- El servidor decide siempre qué cliente es por la sesión: un cliente nunca puede ver ni tocar datos de otro.
+
 ## Uso
 
 Requiere Node.js 22.13 o más nuevo.
@@ -52,7 +67,8 @@ Atajos del panel: `N` nueva compra · `R` revisar avisos · `/` buscar · `A` av
 | `MAX_INTENTOS`     | `3`                     | Avisos máximos por ciclo                                   |
 | `REVISAR_CADA_MIN` | `60`                    | Cada cuánto corre la revisión automática                   |
 | `BASE_URL`         | `http://localhost:3000` | URL pública que va en el link que recibe el cliente        |
-| `PANEL_USUARIO` / `PANEL_CLAVE` | *(vacío)*  | Si se definen, el panel pide usuario y clave (la página del cliente sigue pública) |
+| `PANEL_USUARIO` / `PANEL_CLAVE` | *(vacío)*  | Usuario y clave del admin. Sin esto nadie puede entrar al panel |
+| `SESION_SECRETO`   | *(aleatorio)*           | Firma las sesiones. Si falta, se inventa uno y las sesiones se cierran al reiniciar |
 | `PORT`             | `3000`                  |                                                            |
 | `DB_CLIENTE`       | `sqlite`                | `mysql` o `sqlite`                                         |
 | `MYSQL_HOST` / `MYSQL_PORT` | `127.0.0.1` / `3306` |                                                    |

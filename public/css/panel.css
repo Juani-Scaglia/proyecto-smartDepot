@@ -216,3 +216,35 @@ td.acc { text-align: right; width: 1%; }
 /* En tema claro el lima sobre blanco no llega al contraste mínimo de elementos gráficos (3:1): se usa violeta. */
 :root[data-theme="light"] .ciclo--pide .ciclo__relleno { background: var(--violeta); }
 :root[data-theme="light"] .ritmo--pide { border-color: var(--violeta); box-shadow: inset 0 0 0 1px var(--violeta); }
+
+/* ---------- Ofertas (admin) ---------- */
+.grilla-ofertas { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.oferta-adm { display: flex; flex-direction: column; gap: 14px; }
+.oferta-adm--oculta { opacity: .62; border-style: dashed; }
+.oferta-adm__cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.oferta-adm h3 { font-size: 1.3rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+.oferta-adm__desc { font-size: 2.2rem; font-weight: 300; letter-spacing: -.05em; line-height: 1; color: var(--eyebrow); }
+.oferta-adm__para { color: var(--texto-2); font-size: .9rem; }
+.oferta-adm ul { margin: 0; padding-left: 18px; color: var(--texto-2); font-size: .9rem; display: grid; gap: 3px; }
+.oferta-adm__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.oferta-adm__acc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--linea); }
+
+/* ---------- Pedidos (admin) ---------- */
+.pedido__contacto { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .85rem; }
+.pedido__contacto a { font-weight: 700; }
+.pedido__nota { font-size: .88rem; padding: 10px 12px; border-radius: var(--radio-s); background: rgba(0,0,0,.18); }
+.aviso--pide .pedido__nota { background: #F1EFFC; }
+.etiqueta-cuenta { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: var(--pildora); font-size: .7rem; font-weight: 800;
+  background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); vertical-align: middle; }
+
+/* Barra con muchas acciones: nada se parte en dos renglones */
+.marca, .nav-pildora a, .topbar__acc .btn { white-space: nowrap; }
+.nav-pildora a { display: inline-flex; align-items: center; }
+@media (max-width: 1320px) {
+  .marca__sub { display: none; }
+  .nav-pildora a { padding: 10px 14px; }
+  .topbar__acc { gap: 6px; }
+  .topbar__acc .btn-icono { width: 42px; height: 42px; }
+  #btn-revisar .btn-revisar-texto { display: none; }
+  #btn-revisar { padding: 0 14px; }
+}

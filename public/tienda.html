@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Smart Depot · Packs de librería y oficina</title>
+  <meta name="description" content="Packs de librería y oficina con descuento. Creá tu cuenta, pedí y te avisamos antes de que te quedes sin insumos.">
+  <script>try { const t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/componentes.css">
+  <link rel="stylesheet" href="/css/panel.css">
+  <link rel="stylesheet" href="/css/tienda.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="topbar" id="topbar">
+    <div class="contenedor topbar__in">
+      <a class="marca" href="/" aria-label="Smart Depot, inicio">
+        <svg aria-hidden="true"><use href="/img/iconos.svg#i-logo"/></svg> Smart Depot
+      </a>
+      <nav class="nav-pildora" aria-label="Secciones">
+        <a href="#inicio" aria-current="true">Inicio</a>
+        <a href="#ofertas">Ofertas</a>
+        <a href="#como-funciona">Cómo funciona</a>
+      </nav>
+      <div class="topbar__acc">
+        <button class="btn-icono" type="button" id="btn-tema" aria-label="Cambiar tema"></button>
+        <div class="sesion-acciones" id="sesion-acciones">
+          <a class="btn btn--contorno" href="/ingresar">Ingresar</a>
+          <a class="btn btn--lima" href="/ingresar?modo=registro">Crear cuenta</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor" tabindex="-1">
+
+    <!-- INICIO -->
+    <section id="inicio" class="bento" aria-labelledby="titulo-inicio">
+      <div class="tarjeta tarjeta--violeta hero">
+        <p class="eyebrow">Librería y oficina · Argentina</p>
+        <h1 id="titulo-inicio">Tu oficina nunca se queda sin insumos<span class="punto">.</span></h1>
+        <p class="hero__texto">Armamos packs con descuento fuerte y aprendemos cada cuánto comprás, para avisarte antes de que se terminen la tinta, el toner y las hojas.</p>
+        <div class="hero__acciones" id="hero-acciones">
+          <a class="btn btn--lima" href="#ofertas">Ver ofertas <svg aria-hidden="true"><use href="/img/iconos.svg#i-flecha"/></svg></a>
+          <a class="btn btn--contorno-claro" href="/ingresar?modo=registro">Crear cuenta gratis</a>
+        </div>
+      </div>
+      <a class="tarjeta tarjeta--lima stat" href="#ofertas">
+        <span class="eyebrow">Packs armados</span>
+        <span class="stat__num" id="max-descuento">Hasta 30%</span>
+        <span class="stat__texto">de ahorro en packs para casa, estudio y oficina.</span>
+        <span class="stat__pie"><span class="stat__nota">Mirá todas las ofertas</span><span class="flecha"><svg aria-hidden="true"><use href="/img/iconos.svg#i-flecha"/></svg></span></span>
+      </a>
+      <a class="tarjeta stat" href="#como-funciona">
+        <span class="eyebrow">Reposición inteligente</span>
+        <span class="stat__texto" style="font-size:1.25rem;font-weight:800;letter-spacing:-.02em;max-width:20ch">El sistema aprende tu ritmo de consumo y te avisa antes de que falte.</span>
+        <span class="stat__pie"><span class="stat__nota">Cómo funciona</span><span class="flecha"><svg aria-hidden="true"><use href="/img/iconos.svg#i-flecha"/></svg></span></span>
+      </a>
+    </section>
+
+    <!-- OFERTAS -->
+    <section id="ofertas" aria-labelledby="titulo-ofertas">
+      <div class="seccion__cab">
+        <div>
+          <p class="eyebrow">Ofertas</p>
+          <h2 class="titulo-seccion" id="titulo-ofertas">Tu pack ideal,<br>al mejor precio.</h2>
+        </div>
+        <p class="bajada">Cada pestaña es un pack armado, con descuento sobre comprar los productos por separado. Mirar es libre; para pedir, creá tu cuenta gratis.</p>
+      </div>
+      <div class="pestanas" role="tablist" aria-label="Packs disponibles" id="pestanas-ofertas"></div>
+      <div class="panel-pestana" role="tabpanel" id="panel-oferta" tabindex="0">
+        <div class="esqueleto" style="min-height:360px;background:rgba(255,255,255,.08)"></div>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section id="como-funciona" aria-labelledby="titulo-como">
+      <div class="seccion__cab">
+        <div>
+          <p class="eyebrow">Cómo funciona</p>
+          <h2 class="titulo-seccion" id="titulo-como">Tres pasos y te<br>olvidás del stock.</h2>
+        </div>
+      </div>
+      <ol class="pasos" style="list-style:none;padding:0;margin:0">
+        <li class="tarjeta tarjeta--violeta paso">
+          <svg aria-hidden="true"><use href="/img/iconos.svg#i-caja"/></svg>
+          <h3>Creás tu cuenta y pedís tu pack.</h3>
+          <p>Elegís un pack armado con descuento. Te contactamos para coordinar la entrega.</p>
+          <span class="numeral" aria-hidden="true">01</span>
+        </li>
+        <li class="tarjeta paso paso--azul">
+          <svg aria-hidden="true"><use href="/img/iconos.svg#i-pulso"/></svg>
+          <h3>Smart Depot aprende tu ritmo de consumo.</h3>
+          <p>Con cada pedido calculamos cada cuánto usás cada insumo.</p>
+          <span class="numeral" aria-hidden="true">02</span>
+        </li>
+        <li class="tarjeta tarjeta--lima paso">
+          <svg aria-hidden="true"><use href="/img/iconos.svg#i-camion"/></svg>
+          <h3>Te avisamos antes de que se termine.</h3>
+          <p>Te llega un mensaje para que confirmes la reposición. Vos decidís.</p>
+          <span class="numeral" aria-hidden="true">03</span>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__grilla">
+        <div>
+          <a class="marca" href="/"><svg aria-hidden="true"><use href="/img/iconos.svg#i-logo"/></svg> Smart Depot</a>
+          <p class="pie__lema">Tu oficina nunca se queda sin insumos.</p>
+        </div>
+        <div>
+          <p class="eyebrow">Navegá</p>
+          <ul>
+            <li><a href="#ofertas">Ofertas</a></li>
+            <li><a href="#como-funciona">Cómo funciona</a></li>
+            <li><a href="/ingresar">Ingresar</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow">Tu cuenta</p>
+          <ul>
+            <li><a href="/ingresar?modo=registro">Crear cuenta gratis</a></li>
+            <li><a href="/mi-cuenta">Mis pedidos</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="pie__legal">© 2026 Smart Depot. Versión de validación: los precios están por definir.</p>
+    </div>
+  </footer>
+
+  <!-- Diálogo: pedir un pack -->
+  <dialog id="dlg-pedir" aria-labelledby="dlg-pedir-titulo">
+    <div class="dialogo__cab">
+      <div>
+        <p class="eyebrow" id="dlg-pedir-eyebrow">Pedir pack</p>
+        <h2 id="dlg-pedir-titulo">—</h2>
+      </div>
+      <button class="btn-icono" type="button" data-cerrar aria-label="Cerrar"><svg aria-hidden="true"><use href="/img/iconos.svg#i-x"/></svg></button>
+    </div>
+    <div class="dialogo__cuerpo" id="dlg-pedir-cuerpo"></div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script type="module" src="/js/tienda.js"></script>
+</body>
+</html>

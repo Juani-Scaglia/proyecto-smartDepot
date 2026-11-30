@@ -36,8 +36,14 @@ export function hero(S) {
   const porAvisar = contar(estado, 'por_avisar', 'atrasado');
   const esperando = contar(estado, 'avisado');
 
+  const pedidosTienda = (S.pedidos ?? []).filter((p) => p.estado === 'pendiente').length;
+
   let titulo, texto, accion;
-  if (!clientes.length || !productos.length) {
+  if (pedidosTienda) {
+    titulo = `Tenés ${plural(pedidosTienda, 'pedido', 'pedidos')} de la tienda para entregar<span class="punto">.</span>`;
+    texto = 'Tus clientes pidieron packs desde la tienda. Contactalos para coordinar y, cuando lo entregues, marcalo: el sistema aprende cada cuánto lo vuelven a pedir.';
+    accion = `<button class="btn btn--lima" type="button" data-accion="ir-pedidos">Ver pedidos ${icono('flecha')}</button>`;
+  } else if (!clientes.length || !productos.length) {
     titulo = 'Empecemos a conocer a tus clientes<span class="punto">.</span>';
     texto = 'Cargá a quién le vendés y qué productos. Después registrá sus compras: con dos compras del mismo producto ya sabemos cada cuánto compra.';
     accion = `<a class="btn btn--lima" href="#catalogo">Cargar clientes y productos ${icono('flecha')}</a>`;
@@ -274,8 +280,8 @@ export function listaClientes(S) {
   return S.clientes.map((c) => `
     <li>
       <span><b>${esc(c.nombre)}</b>
-        <small>${c.telefono ? `WhatsApp ${esc(c.telefono)}` : 'Sin WhatsApp'}${c.email ? ` · ${esc(c.email)}` : ''} · ${plural(c.compras, 'compra', 'compras')}</small></span>
-      ${c.compras ? '' : `<button class="btn btn--fantasma btn--chico" type="button" data-accion="borrar-cliente" data-id="${c.id}" aria-label="Quitar a ${esc(c.nombre)}">Quitar</button>`}
+        <small>${c.cuenta ? '<span class="etiqueta-cuenta" style="margin:0 6px 0 0">Cuenta en la tienda</span>' : ''}${c.telefono ? `WhatsApp ${esc(c.telefono)}` : 'Sin WhatsApp'}${c.email ? ` · ${esc(c.email)}` : ''} · ${plural(c.compras, 'compra', 'compras')}</small></span>
+      ${c.compras || c.cuenta || c.pedidos ? '' : `<button class="btn btn--fantasma btn--chico" type="button" data-accion="borrar-cliente" data-id="${c.id}" aria-label="Quitar a ${esc(c.nombre)}">Quitar</button>`}
     </li>`).join('');
 }
 
@@ -290,3 +296,95 @@ export function listaProductos(S) {
 
 export const opciones = (lista, placeholder) =>
   `<option value="">${placeholder}</option>` + lista.map((x) => `<option value="${x.id}">${esc(x.nombre)}</option>`).join('');
+
+// ---------- Pedidos de la tienda ----------
+
+export const PESTANAS_PEDIDOS = [
+  { id: 'pendiente', texto: 'Para entregar', vacio: ['No hay pedidos para entregar.', 'Cuando un cliente pida un pack desde la tienda, aparece acá.'] },
+  { id: 'entregado', texto: 'Entregados', vacio: ['Todavía no entregaste pedidos.', 'Al marcar un pedido como entregado, se registra como compra.'] },
+  { id: 'cancelado', texto: 'Cancelados', vacio: ['No hay pedidos cancelados.', 'Los pedidos que cancelen vos o el cliente quedan acá.'] },
+];
+const ESTADO_PEDIDO = { pendiente: ['pide', 'Para entregar'], entregado: ['ok', 'Entregado'], cancelado: ['cerrado', 'Cancelado'] };
+
+export function pestanasPedidos(S) {
+  return PESTANAS_PEDIDOS.map((p) => {
+    const n = S.pedidos.filter((x) => x.estado === p.id).length;
+    const sel = S.pestanaPedidos === p.id;
+    return `<button type="button" role="tab" class="pestana" id="tabp-${p.id}" aria-controls="panel-pedidos"
+      aria-selected="${sel}" tabindex="${sel ? 0 : -1}" data-accion="pestana-pedido" data-pestana="${p.id}">
+      ${p.texto} <small>${n}</small></button>`;
+  }).join('');
+}
+
+function tarjetaPedido(p) {
+  const [chip, texto] = ESTADO_PEDIDO[p.estado];
+  const wa = p.telefono ? `https://wa.me/${esc(p.telefono)}` : null;
+  let acciones = '';
+  if (p.estado === 'pendiente') {
+    acciones = `
+      <button class="btn btn--violeta btn--chico" type="button" data-accion="entregar-pedido" data-id="${p.id}">${icono('check')} Marcar entregado</button>
+      <button class="btn btn--fantasma btn--chico" type="button" data-accion="cancelar-pedido" data-id="${p.id}">Cancelar</button>`;
+  } else if (p.estado === 'cancelado') {
+    acciones = `<button class="btn btn--contorno-claro btn--chico" type="button" data-accion="reabrir-pedido" data-id="${p.id}">Reactivar</button>`;
+  }
+  return `
+    <article class="aviso ${p.estado === 'pendiente' ? 'aviso--pide' : ''}" aria-label="Pedido de ${esc(p.cliente)}">
+      <div class="aviso__cab">
+        <span class="chip chip--${chip}">${texto}</span>
+        <span class="aviso__meta">Pedido el ${fechaCorta(p.creado)}</span>
+      </div>
+      <div>
+        <h3>${esc(p.cliente)}</h3>
+        <p class="aviso__prod">Pack ${esc(p.oferta_nombre)}${p.cantidad > 1 ? ` × ${p.cantidad}` : ''}</p>
+      </div>
+      ${p.nota ? `<p class="pedido__nota"><b>Nota:</b> ${esc(p.nota)}</p>` : ''}
+      <div class="pedido__contacto">
+        ${wa ? `<a href="${wa}" target="_blank" rel="noopener">WhatsApp ${esc(p.telefono)}</a>` : ''}
+        ${p.email ? `<span>${esc(p.email)}</span>` : ''}
+      </div>
+      ${acciones ? `<div class="aviso__acc">${acciones}</div>` : ''}
+    </article>`;
+}
+
+export function panelPedidos(S) {
+  const lista = S.pedidos.filter((p) => p.estado === S.pestanaPedidos);
+  if (!lista.length) {
+    const [t, p] = PESTANAS_PEDIDOS.find((x) => x.id === S.pestanaPedidos).vacio;
+    return `<div class="vacio"><h3>${t}</h3><p>${p}</p></div>`;
+  }
+  return `<div class="lista-avisos">${lista.map(tarjetaPedido).join('')}</div>`;
+}
+
+// ---------- Ofertas (admin) ----------
+
+export function grillaOfertas(S) {
+  if (!S.ofertas.length) {
+    return `<div class="tarjeta vacio" style="grid-column:1/-1"><h3>No hay ofertas.</h3>
+      <p>Creá el primer pack: aparece en la tienda para que tus clientes lo pidan.</p>
+      <button class="btn btn--lima" type="button" data-accion="nueva-oferta">${icono('mas')} Nueva oferta</button></div>`;
+  }
+  return S.ofertas.map((o) => {
+    const visibles = o.items.slice(0, 4);
+    const resto = o.items.length - visibles.length;
+    return `
+    <article class="tarjeta oferta-adm ${o.activa ? '' : 'oferta-adm--oculta'}">
+      <div class="oferta-adm__cab">
+        <div class="oferta-adm__chips">
+          ${o.activa ? '<span class="chip chip--ok">Visible</span>' : '<span class="chip chip--cerrado">Oculta</span>'}
+          ${o.destacado ? '<span class="chip chip--pide">Más vendido</span>' : ''}
+        </div>
+        <span class="oferta-adm__desc">−${o.descuento}%</span>
+      </div>
+      <div>
+        <h3>Pack ${esc(o.nombre)}</h3>
+        ${o.para ? `<p class="oferta-adm__para">Para: ${esc(o.para)}</p>` : ''}
+      </div>
+      <ul>${visibles.map((i) => `<li>${esc(i)}</li>`).join('')}${resto > 0 ? `<li>y ${resto} más</li>` : ''}</ul>
+      <div class="oferta-adm__acc">
+        <button class="btn btn--contorno btn--chico" type="button" data-accion="editar-oferta" data-id="${o.id}">${icono('editar')} Editar</button>
+        <button class="btn btn--fantasma btn--chico" type="button" data-accion="alternar-oferta" data-id="${o.id}">${o.activa ? `${icono('ojo-no')} Ocultar` : `${icono('ojo')} Mostrar`}</button>
+        <button class="btn btn--peligro btn--chico" type="button" data-accion="borrar-oferta" data-id="${o.id}" aria-label="Borrar el pack ${esc(o.nombre)}">Borrar</button>
+      </div>
+    </article>`;
+  }).join('');
+}

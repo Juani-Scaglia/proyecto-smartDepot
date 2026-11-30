@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Ingresar · Smart Depot</title>
+  <meta name="robots" content="noindex">
+  <script>try { const t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/componentes.css">
+  <link rel="stylesheet" href="/css/panel.css">
+  <link rel="stylesheet" href="/css/tienda.css">
+</head>
+<body>
+  <main class="contenedor acceso" id="contenido">
+    <div class="acceso__barra">
+      <a class="marca" href="/" aria-label="Smart Depot, volver a la tienda">
+        <svg aria-hidden="true"><use href="/img/iconos.svg#i-logo"/></svg> Smart Depot
+      </a>
+      <a class="btn btn--fantasma" href="/">Ver ofertas</a>
+      <button class="btn-icono" type="button" id="btn-tema" aria-label="Cambiar tema"></button>
+    </div>
+
+    <div class="acceso__grilla">
+      <section class="tarjeta tarjeta--violeta acceso__marca" aria-label="Beneficios de tener cuenta">
+        <p class="eyebrow">Tu cuenta Smart Depot</p>
+        <h1>Tu oficina nunca se queda sin insumos<span class="punto">.</span></h1>
+        <ul class="acceso__beneficios">
+          <li><span><svg aria-hidden="true"><use href="/img/iconos.svg#i-check"/></svg></span> Pedí packs con descuento en un clic</li>
+          <li><span><svg aria-hidden="true"><use href="/img/iconos.svg#i-check"/></svg></span> Seguí tus pedidos desde un solo lugar</li>
+          <li><span><svg aria-hidden="true"><use href="/img/iconos.svg#i-check"/></svg></span> Te avisamos antes de que te quedes sin</li>
+        </ul>
+        <span class="numeral" aria-hidden="true">SD</span>
+      </section>
+
+      <section class="tarjeta acceso__form">
+        <div class="segmentado" role="tablist" aria-label="Elegí qué querés hacer">
+          <button type="button" role="tab" id="tab-ingresar" aria-controls="f-ingresar" aria-selected="true" data-modo="ingresar">Ingresar</button>
+          <button type="button" role="tab" id="tab-registro" aria-controls="f-registro" aria-selected="false" tabindex="-1" data-modo="registro">Crear cuenta</button>
+        </div>
+
+        <p class="aviso-contexto" id="contexto" role="status" hidden></p>
+
+        <!-- Ingresar -->
+        <form id="f-ingresar" role="tabpanel" aria-labelledby="tab-ingresar" novalidate>
+          <h2>¡Hola de nuevo!</h2>
+          <p class="bajada">Ingresá para ver tus pedidos o hacer uno nuevo.</p>
+          <div class="alerta-form" role="alert" hidden></div>
+          <div class="campo">
+            <label for="in-usuario">Email</label>
+            <input class="input" id="in-usuario" name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="nombre@gmail.com">
+          </div>
+          <div class="campo">
+            <label for="in-clave">Contraseña</label>
+            <div class="con-boton">
+              <input class="input" id="in-clave" name="clave" type="password" autocomplete="current-password" required>
+              <button type="button" data-ver="in-clave" aria-label="Mostrar contraseña" aria-pressed="false"><svg aria-hidden="true"><use href="/img/iconos.svg#i-ojo"/></svg></button>
+            </div>
+          </div>
+          <button class="btn btn--lima" type="submit">Ingresar <svg aria-hidden="true"><use href="/img/iconos.svg#i-flecha"/></svg></button>
+          <p class="acceso__cambiar">¿No tenés cuenta? <button type="button" data-modo="registro">Creala gratis</button></p>
+        </form>
+
+        <!-- Crear cuenta -->
+        <form id="f-registro" role="tabpanel" aria-labelledby="tab-registro" novalidate hidden>
+          <h2>Creá tu cuenta.</h2>
+          <p class="bajada">Es gratis y te lleva un minuto.</p>
+          <div class="alerta-form" role="alert" hidden></div>
+          <div class="campo">
+            <label for="re-nombre">Tu nombre o el de tu negocio</label>
+            <input class="input" id="re-nombre" name="nombre" autocomplete="organization" maxlength="150" required placeholder="Ej: Librería Centro">
+          </div>
+          <div class="campo">
+            <label for="re-email">Email</label>
+            <input class="input" id="re-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required placeholder="nombre@gmail.com">
+          </div>
+          <div class="campo">
+            <label for="re-telefono">WhatsApp <span class="opcional">(recomendado)</span></label>
+            <input class="input" id="re-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="5491122334455" aria-describedby="re-telefono-ayuda">
+            <span class="ayuda-campo" id="re-telefono-ayuda">Para avisarte antes de que te quedes sin insumos. Con código de país y área.</span>
+          </div>
+          <div class="campo">
+            <label for="re-clave">Contraseña</label>
+            <div class="con-boton">
+              <input class="input" id="re-clave" name="clave" type="password" autocomplete="new-password" minlength="8" required aria-describedby="re-clave-ayuda">
+              <button type="button" data-ver="re-clave" aria-label="Mostrar contraseña" aria-pressed="false"><svg aria-hidden="true"><use href="/img/iconos.svg#i-ojo"/></svg></button>
+            </div>
+            <div class="medidor" id="medidor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <span class="ayuda-campo" id="re-clave-ayuda">Mínimo 8 caracteres. Mezclá letras y números.</span>
+          </div>
+          <button class="btn btn--lima" type="submit">Crear cuenta <svg aria-hidden="true"><use href="/img/iconos.svg#i-flecha"/></svg></button>
+          <p class="acceso__cambiar">¿Ya tenés cuenta? <button type="button" data-modo="ingresar">Ingresá</button></p>
+          <p class="legal">Tus datos solo se usan para tus pedidos y avisos de Smart Depot.</p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script type="module" src="/js/ingresar.js"></script>
+</body>
+</html>

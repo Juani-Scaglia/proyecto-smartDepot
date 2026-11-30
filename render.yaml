@@ -29,3 +29,5 @@ services:
         sync: false
       - key: CRON_CLAVE
         generateValue: true                     # Render inventa una clave aleatoria
+      - key: SESION_SECRETO
+        generateValue: true                     # firma las cookies de sesión

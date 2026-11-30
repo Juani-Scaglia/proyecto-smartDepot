@@ -11,54 +11,42 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/componentes.css">
-  <link rel="stylesheet" href="css/panel.css">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/componentes.css">
+  <link rel="stylesheet" href="/css/panel.css">
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-  <!-- Íconos reutilizables -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M16 5.2A5 5 0 0 0 12.2 3.5C9.6 3.5 8 5.1 8 7c0 4.6 9 3.4 9 9.2 0 2.5-2 4.3-4.9 4.3a5.6 5.6 0 0 1-4.6-2.3M12 1.5v3m0 15v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-sol" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
-    <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.6 6.6 0 0 0 11 11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-    <symbol id="i-ayuda" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4.9c0 1.9-2.7 2.5-2.7 4.2"/><path d="M12 17.3v.1"/></g></symbol>
-    <symbol id="i-refrescar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8m0-4v4h4M4 13a8 8 0 0 0 14.6 4.5L20 16m0 4v-4h-4"/></g></symbol>
-    <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
-    <symbol id="i-buscar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
-    <symbol id="i-calendario" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4m8-4v4"/></g></symbol>
-    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3.5 20.5 5 16.3A8.5 8.5 0 1 1 8 19.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-    <symbol id="i-caja" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m12 2.8 8.3 4.6v9.2L12 21.2l-8.3-4.6V7.4Z"/><path d="m3.7 7.4 8.3 4.6 8.3-4.6M12 12v9.2M7.9 5.1l8.3 4.6"/></g></symbol>
-    <symbol id="i-pulso" viewBox="0 0 24 24"><path d="M2 12h4l3-8 5 16 3-8h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-camion" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2.5 5.5h11v11h-11zM13.5 9.5h4l3.5 3.5v3.5h-7.5"/><circle cx="7" cy="17.5" r="2" fill="currentColor"/><circle cx="17" cy="17.5" r="2" fill="currentColor"/></g></symbol>
-    <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></g></symbol>
-  </svg>
 
   <header class="topbar" id="topbar">
     <div class="contenedor topbar__in">
       <a class="marca" href="#resumen" aria-label="Smart Depot, ir al resumen">
-        <svg aria-hidden="true"><use href="#i-logo"/></svg> Smart Depot <span class="marca__sub">Reposición</span>
+        <svg aria-hidden="true"><use href="/img/iconos.svg#i-logo"/></svg> Smart Depot <span class="marca__sub">Reposición</span>
       </a>
       <nav class="nav-pildora" aria-label="Secciones del panel">
         <a href="#resumen" aria-current="true">Resumen</a>
+        <a href="#pedidos">Pedidos<span class="contador" id="nav-pedidos" hidden></span></a>
         <a href="#avisos">Avisos<span class="contador" id="nav-contador" hidden></span></a>
         <a href="#clientes">Clientes</a>
-        <a href="#compras">Compras</a>
+        <a href="#ofertas">Ofertas</a>
       </nav>
       <div class="topbar__acc">
+        <a class="btn-icono" href="/" target="_blank" rel="noopener" aria-label="Ver la tienda como la ven los clientes (se abre en otra pestaña)" title="Ver tienda">
+          <svg aria-hidden="true"><use href="/img/iconos.svg#i-tienda"/></svg>
+        </a>
+        <button class="btn-icono" type="button" data-accion="salir" aria-label="Cerrar sesión" title="Cerrar sesión">
+          <svg aria-hidden="true"><use href="/img/iconos.svg#i-salir"/></svg>
+        </button>
         <button class="btn-icono" type="button" data-accion="ayuda" aria-label="Cómo funciona y atajos de teclado (tecla ?)" title="Ayuda  ( ? )">
-          <svg aria-hidden="true"><use href="#i-ayuda"/></svg>
+          <svg aria-hidden="true"><use href="/img/iconos.svg#i-ayuda"/></svg>
         </button>
         <button class="btn-icono" type="button" id="btn-tema" data-accion="tema" aria-label="Cambiar a tema claro" title="Cambiar tema  ( T )">
-          <svg aria-hidden="true"><use href="#i-sol"/></svg>
+          <svg aria-hidden="true"><use href="/img/iconos.svg#i-sol"/></svg>
         </button>
         <button class="btn btn--lima" type="button" id="btn-revisar" data-accion="revisar" title="Revisar y enviar avisos  ( R )">
-          <svg aria-hidden="true"><use href="#i-refrescar"/></svg><span class="btn-revisar-texto">Revisar avisos</span>
+          <svg aria-hidden="true"><use href="/img/iconos.svg#i-refrescar"/></svg><span class="btn-revisar-texto">Revisar avisos</span>
         </button>
       </div>
     </div>
@@ -77,6 +65,19 @@
         <div class="simulando" id="simulando" role="status" hidden></div>
       </div>
       <div id="stats" style="display:contents"></div>
+    </section>
+
+    <!-- PEDIDOS DE LA TIENDA -->
+    <section id="pedidos" aria-labelledby="pedidos-titulo">
+      <div class="seccion__cab">
+        <div>
+          <p class="eyebrow">Tienda</p>
+          <h2 class="titulo-seccion" id="pedidos-titulo">Pedidos de<br>tus clientes.</h2>
+        </div>
+        <p class="bajada">Lo que tus clientes pidieron desde la tienda. Al marcarlo entregado se registra como compra y el sistema aprende cada cuánto lo vuelven a pedir.</p>
+      </div>
+      <div class="pestanas" role="tablist" aria-label="Filtrar pedidos por estado" id="pestanas-pedidos"></div>
+      <div class="panel-pestana" role="tabpanel" id="panel-pedidos" tabindex="0"></div>
     </section>
 
     <!-- AVISOS -->
@@ -103,7 +104,7 @@
       </div>
       <div class="herramientas">
         <div class="buscador">
-          <svg aria-hidden="true"><use href="#i-buscar"/></svg>
+          <svg aria-hidden="true"><use href="/img/iconos.svg#i-buscar"/></svg>
           <label for="buscar" class="solo-lectores">Buscar cliente o producto</label>
           <input class="input" id="buscar" type="search" placeholder="Buscar cliente o producto" autocomplete="off">
           <kbd aria-hidden="true">/</kbd>
@@ -156,7 +157,7 @@
               </div>
             </div>
             <div class="dialogo__pie" style="justify-content:flex-start">
-              <button class="btn btn--lima">Agregar cliente <svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+              <button class="btn btn--lima">Agregar cliente <svg aria-hidden="true"><use href="/img/iconos.svg#i-flecha"/></svg></button>
             </div>
           </form>
           <ul class="lista-simple" id="lista-clientes" aria-label="Clientes cargados"></ul>
@@ -177,13 +178,29 @@
         </div>
       </div>
     </section>
+
+    <!-- OFERTAS -->
+    <section id="ofertas" aria-labelledby="ofertas-titulo">
+      <div class="seccion__cab">
+        <div>
+          <p class="eyebrow">Ofertas</p>
+          <h2 class="titulo-seccion" id="ofertas-titulo">Los packs<br>de la tienda.</h2>
+        </div>
+        <p class="bajada">Lo que ve cualquiera que entra a la tienda. Podés crear, editar, ocultar o borrar packs. Los ocultos no se muestran ni se pueden pedir.</p>
+      </div>
+      <div class="herramientas">
+        <button class="btn btn--lima" type="button" data-accion="nueva-oferta"><svg aria-hidden="true"><use href="/img/iconos.svg#i-mas"/></svg> Nueva oferta</button>
+        <a class="btn btn--contorno" href="/#ofertas" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/img/iconos.svg#i-tienda"/></svg> Ver en la tienda</a>
+      </div>
+      <div class="grilla-ofertas" id="grilla-ofertas"></div>
+    </section>
   </main>
 
   <footer class="pie">
     <div class="contenedor">
       <div class="pie__grilla">
         <div>
-          <a class="marca" href="#resumen"><svg aria-hidden="true"><use href="#i-logo"/></svg> Smart Depot</a>
+          <a class="marca" href="#resumen"><svg aria-hidden="true"><use href="/img/iconos.svg#i-logo"/></svg> Smart Depot</a>
           <p class="pie__lema">Tus clientes nunca se quedan sin insumos.</p>
         </div>
         <div>
@@ -205,7 +222,7 @@
   </footer>
 
   <button class="btn btn--lima fab" type="button" data-accion="nueva-compra" title="Registrar compra  ( N )">
-    <svg aria-hidden="true"><use href="#i-mas"/></svg> Nueva compra
+    <svg aria-hidden="true"><use href="/img/iconos.svg#i-mas"/></svg> Nueva compra
   </button>
 
   <!-- Diálogo: registrar compra -->
@@ -216,7 +233,7 @@
           <p class="eyebrow">Registrar compra</p>
           <h2 id="dlg-compra-titulo">¿Qué compró y quién?</h2>
         </div>
-        <button class="btn-icono" type="button" data-cerrar aria-label="Cerrar sin guardar"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+        <button class="btn-icono" type="button" data-cerrar aria-label="Cerrar sin guardar"><svg aria-hidden="true"><use href="/img/iconos.svg#i-x"/></svg></button>
       </div>
       <div class="dialogo__cuerpo">
         <div class="alerta-form" role="alert" hidden></div>
@@ -243,7 +260,50 @@
         <p class="ayuda-campo" id="co-contexto" style="margin-top:16px" aria-live="polite"></p>
         <div class="dialogo__pie">
           <button class="btn btn--contorno" type="button" data-cerrar>Cancelar</button>
-          <button class="btn btn--lima" type="submit">Registrar compra <svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+          <button class="btn btn--lima" type="submit">Registrar compra <svg aria-hidden="true"><use href="/img/iconos.svg#i-flecha"/></svg></button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Diálogo: crear / editar oferta -->
+  <dialog id="dlg-oferta" aria-labelledby="dlg-oferta-titulo">
+    <form id="f-oferta" novalidate>
+      <div class="dialogo__cab">
+        <div>
+          <p class="eyebrow" id="dlg-oferta-eyebrow">Nueva oferta</p>
+          <h2 id="dlg-oferta-titulo">Armá el pack.</h2>
+        </div>
+        <button class="btn-icono" type="button" data-cerrar aria-label="Cerrar sin guardar"><svg aria-hidden="true"><use href="/img/iconos.svg#i-x"/></svg></button>
+      </div>
+      <div class="dialogo__cuerpo">
+        <div class="alerta-form" role="alert" hidden></div>
+        <div class="fila-campos">
+          <div class="campo">
+            <label for="of-nombre">Nombre del pack</label>
+            <input class="input" id="of-nombre" name="nombre" required maxlength="100" placeholder="Ej: Home Office">
+          </div>
+          <div class="campo">
+            <label for="of-descuento">Descuento (%)</label>
+            <input class="input" id="of-descuento" name="descuento" type="number" min="0" max="90" step="1" inputmode="numeric" required>
+          </div>
+        </div>
+        <div class="campo" style="margin-top:14px">
+          <label for="of-para">Para quién <span class="opcional">(opcional)</span></label>
+          <input class="input" id="of-para" name="para" maxlength="150" placeholder="Ej: Quien trabaja desde casa">
+        </div>
+        <div class="campo">
+          <label for="of-items">Qué incluye</label>
+          <textarea class="input textarea" id="of-items" name="items" rows="6" required aria-describedby="of-items-ayuda" placeholder="2 resmas A4 75 g&#10;Set de 5 lapiceras"></textarea>
+          <span class="ayuda-campo" id="of-items-ayuda">Un producto por línea (máximo 20).</span>
+        </div>
+        <div class="interruptores">
+          <label class="interruptor"><input type="checkbox" name="destacado"> <span>Marcar como “Más vendido”</span></label>
+          <label class="interruptor"><input type="checkbox" name="activa" checked> <span>Visible en la tienda</span></label>
+        </div>
+        <div class="dialogo__pie">
+          <button class="btn btn--contorno" type="button" data-cerrar>Cancelar</button>
+          <button class="btn btn--lima" type="submit">Guardar oferta <svg aria-hidden="true"><use href="/img/iconos.svg#i-flecha"/></svg></button>
         </div>
       </div>
     </form>
@@ -256,24 +316,24 @@
         <p class="eyebrow">Cómo funciona</p>
         <h2 id="dlg-ayuda-titulo">Tres pasos y tus clientes se olvidan del stock.</h2>
       </div>
-      <button class="btn-icono" type="button" data-cerrar aria-label="Cerrar ayuda"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      <button class="btn-icono" type="button" data-cerrar aria-label="Cerrar ayuda"><svg aria-hidden="true"><use href="/img/iconos.svg#i-x"/></svg></button>
     </div>
     <div class="dialogo__cuerpo">
       <ol class="pasos" style="list-style:none;padding:0;margin:0">
         <li class="tarjeta tarjeta--violeta paso">
-          <svg aria-hidden="true"><use href="#i-caja"/></svg>
+          <svg aria-hidden="true"><use href="/img/iconos.svg#i-caja"/></svg>
           <h3>Registrás cada compra.</h3>
           <p>Cliente, producto y fecha. Si le entregás un pedido desde un aviso, se registra solo.</p>
           <span class="numeral" aria-hidden="true">01</span>
         </li>
         <li class="tarjeta paso paso--azul">
-          <svg aria-hidden="true"><use href="#i-pulso"/></svg>
+          <svg aria-hidden="true"><use href="/img/iconos.svg#i-pulso"/></svg>
           <h3>El sistema aprende su ritmo.</h3>
           <p>Desde la segunda compra calcula cada cuánto compra cada cliente cada producto.</p>
           <span class="numeral" aria-hidden="true">02</span>
         </li>
         <li class="tarjeta tarjeta--lima paso">
-          <svg aria-hidden="true"><use href="#i-camion"/></svg>
+          <svg aria-hidden="true"><use href="/img/iconos.svg#i-camion"/></svg>
           <h3>Le preguntamos antes de que se le termine.</h3>
           <p id="ayuda-paso3">Al 75% del ciclo le llega un link: “Sí, envíenme” o “Todavía tengo”.</p>
           <span class="numeral" aria-hidden="true">03</span>
@@ -294,6 +354,6 @@
 
   <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
 
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="/js/main.js"></script>
 </body>
 </html>

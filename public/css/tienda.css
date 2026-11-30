@@ -1,0 +1,100 @@
+/* Páginas públicas y del cliente: tienda, inicio de sesión y "Mi cuenta". */
+
+.sesion-acciones { display: flex; gap: 10px; align-items: center; }
+
+/* ---------- Ofertas (tienda) ---------- */
+.oferta { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(20px, 4vw, 56px); align-items: stretch; padding: clamp(8px, 2vw, 24px); }
+.oferta__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.oferta__titulo { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -.05em; line-height: 1; margin: 22px 0 24px; }
+.checklist { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; }
+.checklist li { display: flex; gap: 10px; align-items: start; font-size: 1.02rem; line-height: 1.35; }
+.checklist svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--lima); }
+.oferta__ahorro { display: flex; align-items: center; gap: 16px; margin-top: 30px; }
+.oferta__pct { font-size: clamp(4rem, 9vw, 6.4rem); font-weight: 300; letter-spacing: -.06em; line-height: .9; }
+.oferta__ahorro span:last-child { font-weight: 700; line-height: 1.2; max-width: 12ch; }
+.oferta__cta { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-top: 26px; }
+.oferta__cta small { color: #DCD6FF; font-size: .86rem; }
+.oferta__visual {
+  position: relative; overflow: hidden; border-radius: var(--radio-l); background: var(--lila); color: var(--tinta-lima);
+  min-height: 340px; padding: 28px; display: flex; flex-direction: column; justify-content: flex-start;
+}
+.oferta__visual-cab { display: flex; gap: 16px; align-items: center; position: relative; z-index: 1; }
+.oferta__visual svg { width: 52px; height: 52px; flex: none; }
+.pie a { text-decoration: none; }
+.pie a:hover { text-decoration: underline; }
+.oferta__visual b { font-size: 1.35rem; font-weight: 800; letter-spacing: -.03em; }
+.oferta__visual span { display: block; font-weight: 600; opacity: .75; margin-top: 4px; }
+.oferta__visual .numeral { color: var(--violeta); opacity: .9; font-size: clamp(7rem, 14vw, 11rem); bottom: -.22em; }
+
+/* ---------- Diálogo de pedido ---------- */
+.pedido-exito { text-align: center; padding: 10px 0 4px; }
+.pedido-exito .icono-grande { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 16px; background: var(--lima); color: var(--tinta-lima); }
+.pedido-exito .icono-grande svg { width: 30px; height: 30px; }
+.resumen-pack { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--radio-m); background: var(--superficie-2); margin-bottom: 18px; }
+.resumen-pack b { font-size: 1.05rem; }
+.resumen-pack span { font-weight: 800; color: var(--eyebrow); font-size: 1.2rem; }
+
+/* ---------- Inicio de sesión / registro ---------- */
+.acceso { min-height: 100dvh; display: flex; flex-direction: column; padding-block: 20px 40px; }
+.acceso__barra { display: flex; align-items: center; gap: 12px; min-height: 64px; margin-bottom: clamp(16px, 4vw, 40px); }
+.acceso__grilla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; flex: 1; align-items: stretch; max-width: 1100px; width: 100%; margin: 0 auto; }
+.acceso__marca { display: flex; flex-direction: column; padding: clamp(28px, 4vw, 52px); min-height: 520px; }
+.acceso__marca h1 { font-size: clamp(2.3rem, 4.6vw, 3.8rem); font-weight: 800; letter-spacing: -.05em; line-height: .98; margin: 20px 0 28px; max-width: 12ch; }
+.acceso__marca h1 .punto { color: var(--lima); }
+.acceso__beneficios { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.acceso__beneficios li { display: flex; gap: 12px; align-items: center; font-weight: 600; color: #EAE6FF; }
+.acceso__beneficios span { width: 30px; height: 30px; border-radius: 50%; background: var(--lima); color: var(--tinta-lima); display: grid; place-items: center; flex: none; }
+.acceso__beneficios svg { width: 16px; height: 16px; }
+.acceso__marca .numeral { color: var(--lima); opacity: .95; }
+.acceso__form { padding: clamp(24px, 4vw, 48px); display: flex; flex-direction: column; justify-content: center; }
+.acceso__form h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.05; }
+.acceso__form .bajada { margin: 8px 0 24px; font-size: .98rem; }
+.acceso__form .btn--lima[type=submit] { width: 100%; margin-top: 22px; min-height: 52px; font-size: 1rem; }
+.acceso__cambiar { margin-top: 18px; text-align: center; color: var(--texto-2); font-size: .92rem; }
+.acceso__cambiar button { background: none; border: 0; padding: 0; color: var(--texto); font-weight: 800; text-decoration: underline; cursor: pointer; font: inherit; font-weight: 800; }
+.aviso-contexto { padding: 12px 16px; border-radius: var(--radio-m); background: color-mix(in srgb, var(--lima) 16%, transparent); color: var(--texto); font-weight: 600; font-size: .9rem; margin-bottom: 20px; border: 1px solid color-mix(in srgb, var(--lima) 45%, transparent); }
+:root[data-theme="light"] .aviso-contexto { background: color-mix(in srgb, var(--violeta) 10%, transparent); border-color: color-mix(in srgb, var(--violeta) 35%, transparent); }
+.legal { margin-top: 16px; font-size: .8rem; color: var(--texto-3); text-align: center; }
+
+/* Control segmentado (Ingresar / Crear cuenta) */
+.segmentado { display: grid; grid-template-columns: 1fr 1fr; padding: 5px; border-radius: var(--pildora); border: 1px solid var(--linea-fuerte); margin-bottom: 28px; }
+.segmentado button { border: 0; background: transparent; color: var(--texto-2); font: inherit; font-weight: 700; padding: 11px 14px; border-radius: var(--pildora); cursor: pointer; transition: background var(--transicion), color var(--transicion); }
+.segmentado button:hover { color: var(--texto); }
+.segmentado button[aria-selected="true"] { background: var(--lima); color: var(--tinta-lima); }
+
+/* Medidor de contraseña */
+.medidor { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 2px; }
+.medidor i { height: 4px; border-radius: 4px; background: var(--superficie-2); transition: background var(--transicion); }
+.medidor[data-nivel="1"] i:nth-child(-n+1) { background: var(--peligro); }
+.medidor[data-nivel="2"] i:nth-child(-n+2) { background: var(--alerta); }
+.medidor[data-nivel="3"] i:nth-child(-n+3) { background: var(--ok); }
+.medidor[data-nivel="4"] i { background: var(--ok); }
+
+/* ---------- Mi cuenta ---------- */
+.pregunta-aviso { margin-top: 24px; padding: 18px 20px; border-radius: var(--radio-l); background: rgba(0, 0, 0, .22); display: grid; gap: 12px; }
+.pregunta-aviso p { font-weight: 700; font-size: 1.05rem; }
+.pregunta-aviso div { display: flex; flex-wrap: wrap; gap: 10px; }
+.grilla-pedidos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.mi-pedido { display: flex; flex-direction: column; gap: 12px; }
+.mi-pedido h3 { font-size: 1.25rem; font-weight: 800; letter-spacing: -.03em; }
+.mi-pedido p { color: var(--texto-2); font-size: .92rem; }
+.mi-pedido .btn { align-self: flex-start; margin-top: auto; }
+.datos dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin: 0; }
+.datos dt { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--texto-3); }
+.datos dd { margin: 4px 0 0; font-weight: 700; word-break: break-word; }
+
+@media (max-width: 920px) {
+  .oferta { grid-template-columns: minmax(0, 1fr); }
+  .oferta__visual { min-height: 200px; }
+  .acceso__grilla { grid-template-columns: minmax(0, 1fr); }
+  .acceso__form { order: -1; }   /* en pantallas angostas, el formulario primero */
+  .acceso__marca { min-height: auto; padding-bottom: 120px; }
+}
+@media (max-width: 560px) {
+  .checklist { grid-template-columns: minmax(0, 1fr); }
+  .sesion-acciones .btn--contorno { display: none; }
+  .sesion-acciones .btn { padding: 0 16px; }
+  .acceso__marca h1 { font-size: 2.2rem; }
+  .acceso__marca { padding-bottom: 96px; }
+  .acceso__marca .numeral { font-size: 6rem; }
+}

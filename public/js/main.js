@@ -1,13 +1,14 @@
 // Controlador del panel: estado, carga de datos, eventos y atajos.
-import { api } from './api.js';
+import { api, salir } from './api.js';
 import { $, $$, toast, ocupado, limpiarErrores, errorEnCampo, hoyReal, fechaCorta, fechaLarga, haceCuanto, plural, icono } from './ui.js';
 import * as V from './vistas.js';
 
 // ---------- Estado ----------
 const S = {
-  estado: [], avisos: [], compras: [], clientes: [], productos: [], sistema: null,
+  estado: [], avisos: [], compras: [], clientes: [], productos: [], sistema: null, pedidos: [], ofertas: [],
   hoy: null,            // fecha simulada ('YYYY-MM-DD') o null
   pestana: 'pide',
+  pestanaPedidos: 'pendiente',
   filtro: 'todos',
   busqueda: '',
   comprasVisibles: 25,
@@ -25,11 +26,12 @@ async function cargar({ silencioso = false } = {}) {
   if (!silencioso) document.body.classList.add('cargando');
   cargando++;
   try {
-    const [estado, avisos, compras, clientes, productos, sistema] = await Promise.all([
+    const [estado, avisos, compras, clientes, productos, sistema, pedidos, ofertas] = await Promise.all([
       api(conHoy('/api/estado')), api('/api/avisos'), api('/api/compras'),
       api('/api/clientes'), api('/api/productos'), api('/api/sistema'),
+      api('/api/admin/pedidos'), api('/api/admin/ofertas'),
     ]);
-    Object.assign(S, { estado, avisos, compras, clientes, productos, sistema, cargado: true });
+    Object.assign(S, { estado, avisos, compras, clientes, productos, sistema, pedidos, ofertas, cargado: true });
     // Si la pestaña elegida está vacía y hay pedidos esperando en otra, mostrar la más urgente.
     if (!silencioso && !S.pestanaElegida) {
       S.pestana = V.PESTANAS.find((p) => avisos.some((a) => a.estado === p.id))?.id ?? 'pide';
@@ -58,11 +60,19 @@ function render() {
   }
 
   $('#stats').innerHTML = V.stats(S);
+  renderPedidos();
   renderAvisos();
   renderRitmo();
+  $('#grilla-ofertas').innerHTML = V.grillaOfertas(S);
   $('#tabla-compras').innerHTML = V.tablaCompras(S);
   $('#lista-clientes').innerHTML = V.listaClientes(S);
   $('#lista-productos').innerHTML = V.listaProductos(S);
+
+  const pendientes = S.pedidos.filter((p) => p.estado === 'pendiente').length;
+  const navPed = $('#nav-pedidos');
+  navPed.hidden = !pendientes;
+  navPed.textContent = pendientes;
+  navPed.setAttribute('aria-label', `${plural(pendientes, 'pedido', 'pedidos')} para entregar`);
 
   const pide = V.contar(S.estado, 'pide');
   const navCont = $('#nav-contador');
@@ -84,6 +94,13 @@ function render() {
     : 'Todavía no se hizo ninguna revisión desde que arrancó el servidor.';
 
   actualizarContextoCompra();
+}
+
+function renderPedidos() {
+  $('#pestanas-pedidos').innerHTML = V.pestanasPedidos(S);
+  const panel = $('#panel-pedidos');
+  panel.setAttribute('aria-labelledby', `tabp-${S.pestanaPedidos}`);
+  panel.innerHTML = V.panelPedidos(S);
 }
 
 function renderAvisos() {
@@ -211,6 +228,67 @@ const acciones = {
 
   'volver-hoy'() { simular(null); },
 
+  // ----- Pedidos de la tienda -----
+  'pestana-pedido'(d) { S.pestanaPedidos = d.pestana; renderPedidos(); },
+
+  'ir-pedidos'() {
+    S.pestanaPedidos = 'pendiente'; renderPedidos();
+    $('#pedidos').scrollIntoView();
+    $('#tabp-pendiente').focus({ preventScroll: true });
+  },
+
+  async 'entregar-pedido'(d, boton) {
+    const p = S.pedidos.find((x) => x.id === Number(d.id));
+    await ocupado(boton, () => hacer(
+      () => api(conHoy(`/api/admin/pedidos/${p.id}/entregar`), { method: 'POST' }),
+      `Entregado: Pack ${p.oferta_nombre} a ${p.cliente}. Quedó registrado como compra.`,
+      () => api(`/api/admin/pedidos/${p.id}/deshacer-entrega`, { method: 'POST' }),
+    ));
+  },
+
+  async 'cancelar-pedido'(d, boton) {
+    const p = S.pedidos.find((x) => x.id === Number(d.id));
+    await ocupado(boton, () => hacer(
+      () => api(`/api/admin/pedidos/${p.id}/cancelar`, { method: 'POST' }),
+      `Cancelaste el pedido de ${p.cliente} (Pack ${p.oferta_nombre}).`,
+      () => api(`/api/admin/pedidos/${p.id}/reabrir`, { method: 'POST' }),
+    ));
+  },
+
+  async 'reabrir-pedido'(d, boton) {
+    const p = S.pedidos.find((x) => x.id === Number(d.id));
+    await ocupado(boton, () => hacer(
+      () => api(`/api/admin/pedidos/${p.id}/reabrir`, { method: 'POST' }),
+      `El pedido de ${p.cliente} volvió a “Para entregar”.`,
+      () => api(`/api/admin/pedidos/${p.id}/cancelar`, { method: 'POST' }),
+    ));
+  },
+
+  // ----- Ofertas -----
+  'nueva-oferta'() { abrirOferta(); },
+  'editar-oferta'(d) { abrirOferta(S.ofertas.find((o) => o.id === Number(d.id))); },
+
+  async 'alternar-oferta'(d, boton) {
+    const o = S.ofertas.find((x) => x.id === Number(d.id));
+    const cambiar = (activa) => api(`/api/admin/ofertas/${o.id}`, { method: 'POST', body: { ...o, activa } });
+    await ocupado(boton, () => hacer(
+      () => cambiar(!o.activa),
+      o.activa ? `Ocultaste el Pack ${o.nombre}: ya no se ve en la tienda.` : `El Pack ${o.nombre} ya se ve en la tienda.`,
+      () => cambiar(o.activa),
+    ));
+  },
+
+  async 'borrar-oferta'(d, boton) {
+    const o = S.ofertas.find((x) => x.id === Number(d.id));
+    await ocupado(boton, () => hacer(
+      () => api(`/api/admin/ofertas/${o.id}`, { method: 'DELETE' }),
+      `Borraste el Pack ${o.nombre}.`,
+      () => api('/api/admin/ofertas', { method: 'POST', body: o }),
+    ));
+  },
+
+  salir() { salir(); },
+
   ayuda() { $('#dlg-ayuda').showModal(); },
 
   tema() { cambiarTema(); },
@@ -318,6 +396,79 @@ fCompra.addEventListener('submit', async (ev) => {
   }
 });
 
+// ---------- Diálogo de oferta ----------
+const dlgOferta = $('#dlg-oferta');
+const fOferta = $('#f-oferta');
+let ofertaEditando = null;
+
+function abrirOferta(o = null) {
+  limpiarErrores(fOferta);
+  ofertaEditando = o;
+  fOferta.nombre.value = o?.nombre ?? '';
+  fOferta.descuento.value = o?.descuento ?? 20;
+  fOferta.para.value = o?.para ?? '';
+  fOferta.items.value = (o?.items ?? []).join('\n');
+  fOferta.destacado.checked = Boolean(o?.destacado);
+  fOferta.activa.checked = o ? Boolean(o.activa) : true;
+  $('#dlg-oferta-eyebrow').textContent = o ? 'Editar oferta' : 'Nueva oferta';
+  $('#dlg-oferta-titulo').textContent = o ? `Pack ${o.nombre}` : 'Armá el pack.';
+  dlgOferta.showModal();
+  fOferta.nombre.focus();
+}
+
+fOferta.addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  limpiarErrores(fOferta);
+  const datos = {
+    nombre: fOferta.nombre.value.trim(),
+    descuento: Number(fOferta.descuento.value),
+    para: fOferta.para.value.trim(),
+    items: fOferta.items.value.split('\n').map((x) => x.trim()).filter(Boolean),
+    destacado: fOferta.destacado.checked,
+    activa: fOferta.activa.checked,
+  };
+  if (!datos.nombre) return errorEnCampo(fOferta, 'nombre', 'Poné un nombre al pack.');
+  if (!Number.isInteger(datos.descuento) || datos.descuento < 0 || datos.descuento > 90) {
+    return errorEnCampo(fOferta, 'descuento', 'Un número entero entre 0 y 90.');
+  }
+  if (!datos.items.length) return errorEnCampo(fOferta, 'items', 'Agregá al menos un producto, uno por línea.');
+
+  const previa = ofertaEditando;
+  try {
+    await ocupado(fOferta.querySelector('[type=submit]'), async () => {
+      if (previa) {
+        await hacer(
+          () => api(`/api/admin/ofertas/${previa.id}`, { method: 'POST', body: datos }),
+          `Guardaste los cambios del Pack ${datos.nombre}.`,
+          () => api(`/api/admin/ofertas/${previa.id}`, { method: 'POST', body: previa }),
+        );
+      } else {
+        let nueva;
+        await hacer(
+          async () => { nueva = await api('/api/admin/ofertas', { method: 'POST', body: datos }); },
+          `Creaste el Pack ${datos.nombre}${datos.activa ? ': ya está en la tienda' : ' (oculto)'}.`,
+          () => api(`/api/admin/ofertas/${nueva.id}`, { method: 'DELETE' }),
+        );
+      }
+    });
+    dlgOferta.close();
+  } catch (e) {
+    errorEnCampo(fOferta, e.campo, e.message);
+  }
+});
+
+// Pestañas de pedidos accesibles con flechas
+$('#pestanas-pedidos').addEventListener('keydown', (ev) => {
+  const ids = V.PESTANAS_PEDIDOS.map((p) => p.id);
+  const i = ids.indexOf(S.pestanaPedidos);
+  const mapa = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: ids.length - 1 };
+  if (!(ev.key in mapa)) return;
+  ev.preventDefault();
+  S.pestanaPedidos = ids[(mapa[ev.key] + ids.length) % ids.length];
+  renderPedidos();
+  $(`#tabp-${S.pestanaPedidos}`).focus();
+});
+
 // ---------- Formularios de catálogo ----------
 function formCatalogo(form, ruta, mensaje) {
   form.addEventListener('submit', async (ev) => {
@@ -416,7 +567,7 @@ const observador = new IntersectionObserver((entradas) => {
     enlaces.forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === `#${e.target.id}`)));
   }
 }, { rootMargin: '-40% 0px -55% 0px' });
-['resumen', 'avisos', 'clientes', 'compras'].forEach((id) => observador.observe(document.getElementById(id)));
+['resumen', 'pedidos', 'avisos', 'clientes', 'ofertas'].forEach((id) => observador.observe(document.getElementById(id)));
 addEventListener('scroll', () => $('#topbar').classList.toggle('con-borde', scrollY > 8), { passive: true });
 
 // ---------- Inicio ----------
