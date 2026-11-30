@@ -332,9 +332,22 @@ export function pestanasPedidos(S) {
   }).join('');
 }
 
+/** WhatsApp del pedido con el mensaje ya escrito, según en qué estado está. */
+function linkPedido(p) {
+  const numero = String(p.telefono ?? '').replace(/\D/g, '');
+  if (!numero) return null;
+  const pack = `el Pack ${p.oferta_nombre}${p.cantidad > 1 ? ` (x${p.cantidad})` : ''}`;
+  const mensaje = {
+    pendiente: `¡Hola ${p.cliente}! Te escribimos de Smart Depot. Recibimos tu pedido de ${pack}. ¿Coordinamos la entrega? ¿Qué día y horario te queda cómodo?`,
+    entregado: `¡Hola ${p.cliente}! Te escribimos de Smart Depot. ¿Te llegó bien ${pack}? Cualquier cosa que necesites, avisanos. ¡Gracias por tu compra!`,
+    cancelado: `¡Hola ${p.cliente}! Te escribimos de Smart Depot por tu pedido de ${pack}, que quedó cancelado. ¿Lo querés retomar o necesitás otra cosa?`,
+  }[p.estado] ?? `¡Hola ${p.cliente}! Te escribimos de Smart Depot por tu pedido de ${pack}.`;
+  return `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
+}
+
 function tarjetaPedido(p) {
   const [chip, texto] = ESTADO_PEDIDO[p.estado];
-  const wa = p.telefono ? `https://wa.me/${esc(p.telefono)}` : null;
+  const wa = linkPedido(p);
   let acciones = '';
   if (p.estado === 'pendiente') {
     acciones = `
@@ -355,10 +368,11 @@ function tarjetaPedido(p) {
       </div>
       ${p.nota ? `<p class="pedido__nota"><b>Nota:</b> ${esc(p.nota)}</p>` : ''}
       <div class="pedido__contacto">
-        ${wa ? `<a href="${wa}" target="_blank" rel="noopener">WhatsApp ${esc(p.telefono)}</a>` : ''}
+        ${p.telefono ? `<span>WhatsApp ${esc(p.telefono)}</span>` : '<span>Sin WhatsApp cargado</span>'}
         ${p.email ? `<span>${esc(p.email)}</span>` : ''}
       </div>
-      ${acciones ? `<div class="aviso__acc">${acciones}</div>` : ''}
+      ${acciones || wa ? `<div class="aviso__acc">${acciones}${wa
+        ? `<a class="btn btn--wa btn--chico" href="${esc(wa)}" target="_blank" rel="noopener">${icono('whatsapp')} Mandar por WhatsApp</a>` : ''}</div>` : ''}
     </article>`;
 }
 
