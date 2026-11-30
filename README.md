@@ -107,6 +107,7 @@ public/
   css/base.css · componentes.css · panel.css
   js/api.js · ui.js · vistas.js · main.js
 docs/USABILIDAD.md     cómo se cumplen las 12 heurísticas y las 8 reglas de Shneiderman
+docs/DIAGRAMAS.md      casos de uso (CU), secuencia del sistema (SSD), modelo conceptual (MC) y estados del aviso
 test/                  tests (node --test)
 ```
 
