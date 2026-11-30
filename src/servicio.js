@@ -221,6 +221,14 @@ function armarMensaje(e, token) {
     `¿Querés que te enviemos ${e.producto}?\nRespondé acá: ${link}`;
 }
 
+/** Manda el aviso (mail automático; WhatsApp queda listo en el panel) y guarda cómo salió el mail. */
+async function notificar(avisoId, datos) {
+  const { email } = await enviar(datos);
+  await db.ejecutar('UPDATE avisos SET email_estado = ?, email_enviado = ?, email_error = ? WHERE id = ?',
+    [email.estado, email.estado === 'enviado' ? ahora() : null, email.detalle ?? null, avisoId]);
+  return email.estado;
+}
+
 /**
  * Revisa todos los clientes y manda los avisos que correspondan.
  * Corre sola cada `revisarCadaMin`; también se puede disparar desde el panel.
@@ -234,32 +242,56 @@ export async function revisar(hoy = hoyISO()) {
     if (!a && hoy >= e.fechaAviso) {
       const token = randomBytes(12).toString('base64url');
       const mensaje = armarMensaje(e, token);
+      let avisoId;
       try {
-        await db.ejecutar(`INSERT INTO avisos (cliente_id, producto_id, ciclo, token, mensaje, enviado)
-                           VALUES (?, ?, ?, ?, ?, ?)`, [e.clienteId, e.productoId, e.ultimaCompra, token, mensaje, hoy]);
+        ({ id: avisoId } = await db.ejecutar(`INSERT INTO avisos (cliente_id, producto_id, ciclo, token, mensaje, enviado)
+                           VALUES (?, ?, ?, ?, ?, ?)`, [e.clienteId, e.productoId, e.ultimaCompra, token, mensaje, hoy]));
       } catch (err) {
         if (db.esDuplicado(err)) continue; // otra revisión simultánea ya lo creó: no se manda dos veces
         throw err;
       }
-      await enviar({ ...e, mensaje });
-      enviados.push({ cliente: e.cliente, producto: e.producto, tipo: 'nuevo' });
+      const email = await notificar(avisoId, { ...e, token, mensaje });
+      enviados.push({ cliente: e.cliente, producto: e.producto, tipo: 'nuevo', email });
     } else if (a?.estado === 'pospuesto' && a.reintentar_en <= hoy && a.intentos < config.maxIntentos) {
       const { cambios } = await db.ejecutar(
         `UPDATE avisos SET estado = 'enviado', intentos = intentos + 1, enviado = ?, reintentar_en = NULL
          WHERE id = ? AND estado = 'pospuesto'`, [hoy, a.id]);
       if (!cambios) continue;
-      await enviar({ ...e, mensaje: a.mensaje });
-      enviados.push({ cliente: e.cliente, producto: e.producto, tipo: 'recordatorio' });
+      const email = await notificar(a.id, { ...e, token: a.token, mensaje: a.mensaje, recordatorio: true });
+      enviados.push({ cliente: e.cliente, producto: e.producto, tipo: 'recordatorio', email });
     }
   }
   ultimaRevision = { en: ahora(), hoy, enviados: enviados.length };
   return { hoy, enviados };
 }
 
+/** Desde el panel: vuelve a mandar el mail de un aviso abierto (si falló o si se cargó el email después). */
+export async function reenviarEmail(id) {
+  const a = await db.uno('SELECT * FROM avisos WHERE id = ?', [id]);
+  if (!a) throw new ErrorUsuario('Ese aviso ya no existe.');
+  if (a.estado === 'cerrado') throw new ErrorUsuario('Ese aviso ya está resuelto: no hace falta mandar el mail.');
+  const c = await db.uno('SELECT nombre, email, telefono FROM clientes WHERE id = ?', [a.cliente_id]);
+  if (!c?.email) throw new ErrorUsuario(`${c?.nombre ?? 'El cliente'} no tiene email cargado.`);
+  const p = await db.uno('SELECT nombre FROM productos WHERE id = ?', [a.producto_id]);
+  const fechas = await db.todos('SELECT fecha FROM compras WHERE cliente_id = ? AND producto_id = ? AND borrada IS NULL AND fecha <= ?',
+    [a.cliente_id, a.producto_id, a.ciclo]);
+  const ciclo = calcularCiclo(fechas.map((f) => f.fecha), config);
+  const estado = await notificar(a.id, {
+    cliente: c.nombre, email: c.email, telefono: c.telefono, producto: p.nombre,
+    promedioDias: ciclo.promedioDias ?? 0, ultimaCompra: a.ciclo, token: a.token, mensaje: a.mensaje,
+  });
+  if (estado === 'error') {
+    const { email_error } = await db.uno('SELECT email_error FROM avisos WHERE id = ?', [id]);
+    throw new ErrorUsuario(`No se pudo mandar el mail. ${email_error ?? ''}`.trim());
+  }
+  return { ok: true, estado };
+}
+
 export async function listarAvisos() {
   const filas = await db.todos(`
     SELECT a.id, a.cliente_id, a.producto_id, a.ciclo, a.token, a.mensaje, a.enviado, a.intentos,
-           a.estado, a.reintentar_en, a.respondido, c.nombre AS cliente, c.telefono, p.nombre AS producto
+           a.estado, a.reintentar_en, a.respondido, a.email_estado, a.email_enviado, a.email_error,
+           c.nombre AS cliente, c.telefono, c.email, p.nombre AS producto
     FROM avisos a JOIN clientes c ON c.id = a.cliente_id JOIN productos p ON p.id = a.producto_id
     ORDER BY a.enviado DESC, a.id DESC
     LIMIT 500`);

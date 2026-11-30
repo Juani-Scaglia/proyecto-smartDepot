@@ -111,6 +111,21 @@ export function pestanas(S) {
 
 const ESTADO_AVISO = { pide: 'Quiere reponer', enviado: 'Esperando respuesta', pospuesto: 'Todavía tiene', cerrado: 'Resuelto' };
 
+/** Cómo salió el mail automático de este aviso (y opción de reintentar). */
+function estadoEmail(a) {
+  if (!a.email_estado) return '';
+  const abierto = a.estado !== 'cerrado';
+  const reintentar = abierto && a.email
+    ? `<button class="btn btn--fantasma btn--chico" type="button" data-accion="reenviar-email" data-id="${a.id}">Reintentar mail</button>` : '';
+  const filas = {
+    enviado: `<span class="email-estado email-estado--ok">${icono('check')} Mail enviado${a.email_enviado ? ` el ${fechaCorta(a.email_enviado.slice(0, 10))}` : ''} a ${esc(a.email)}</span>`,
+    error: `<span class="email-estado email-estado--error" title="${esc(a.email_error)}">${icono('x')} El mail no salió</span>${reintentar}`,
+    sin_email: `<span class="email-estado">Sin email cargado: no se mandó mail</span>${reintentar}`,
+    desactivado: `<span class="email-estado">Mails automáticos desactivados</span>`,
+  };
+  return `<div class="email-fila">${filas[a.email_estado] ?? ''}</div>`;
+}
+
 function tarjetaAviso(a, S) {
   const datos = `data-id="${a.id}"`;
   const intentos = a.intentos > 1 ? ` · ${a.intentos}° aviso` : '';
@@ -153,6 +168,7 @@ function tarjetaAviso(a, S) {
         <h3>${esc(a.cliente)}</h3>
         <p class="aviso__prod">${esc(a.producto)}</p>
       </div>
+      ${estadoEmail(a)}
       <details><summary>Ver el mensaje que le mandamos</summary><p>${esc(a.mensaje)}</p></details>
       ${acciones ? `<div class="aviso__acc">${acciones}</div>` : ''}
     </article>`;

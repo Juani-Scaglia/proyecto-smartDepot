@@ -51,6 +51,7 @@ export const admin = new Router()
   .get('/api/avisos',                    () => s.listarAvisos())
   .post('/api/avisos/:id/entregar',      ({ params, body, url }) => s.entregar(id(params), body, { hoy: hoy(url) }))
   .post('/api/avisos/:id/respuesta',     ({ params, body, url }) => s.responderDesdePanel(id(params), body.respuesta, hoy(url)))
+  .post('/api/avisos/:id/reenviar-email', ({ params }) => s.reenviarEmail(id(params)))
   .post('/api/revisar',                  ({ url }) => s.revisar(hoy(url)))
 
   .get('/api/admin/ofertas',             () => t.listarOfertas({ todas: true }))

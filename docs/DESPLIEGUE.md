@@ -58,6 +58,24 @@ Render gratis se duerme a los 15 minutos sin visitas. Mientras duerme no puede r
    - En opciones avanzadas, poné el timeout en **el máximo**, porque la primera llamada tiene que esperar a que la app despierte.
 3. Guardalo y tocá **Test run**. Tiene que responder `{"ok":true,"enviados":…}`.
 
+## 5. Mails automáticos: Brevo (gratis)
+
+Cada aviso le llega al cliente **por mail automáticamente**, si tiene email cargado. El WhatsApp se sigue mandando con un toque desde el panel, gratis.
+
+Render gratis **bloquea el envío por SMTP**, así que Gmail no sirve. Brevo manda por API web y es gratis hasta 300 mails por día.
+
+1. Creá una cuenta en <https://www.brevo.com> (plan **Free**, sin tarjeta).
+2. **Verificá el remitente:** en *Senders, Domains & Dedicated IPs → Senders* agregá el email desde el que querés mandar (por ejemplo, tu Gmail). Brevo te manda un mail con un link para confirmarlo.
+3. **Creá la clave:** en *SMTP & API → API Keys*, tocá **Generate a new API key** y copiala (empieza con `xkeysib-`).
+4. En Render, en **Environment**, completá:
+   - `BREVO_API_KEY`: la clave.
+   - `EMAIL_REMITENTE`: el email que verificaste.
+5. **Save Changes**. En el pie del panel tiene que decir "Mail automático: activado".
+
+En el panel, cada aviso muestra si el mail salió, si falló (con "Reintentar mail") o si el cliente no tiene email.
+
+> Si mandás desde un Gmail, algunos mails pueden caer en spam. Para que lleguen mejor, a futuro conviene un dominio propio (ej. `avisos@smartdepot.com.ar`) verificado en Brevo.
+
 ## Probar
 
 - Panel: `https://TU-APP.onrender.com`

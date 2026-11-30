@@ -87,7 +87,8 @@ function render() {
     <li>Aviso al ${Math.round(cfg.umbral * 100)}% del ciclo</li>
     <li>Si dice “todavía tengo”, repregunta a los ${plural(cfg.posponerDias, 'día', 'días')}</li>
     <li>Máximo ${plural(cfg.maxIntentos, 'aviso', 'avisos')} por ciclo</li>
-    <li>Revisión automática cada ${cfg.revisarCadaMin} min</li>`;
+    <li>Revisión automática cada ${cfg.revisarCadaMin} min</li>
+    <li>Mail automático: ${cfg.emailAutomatico ? 'activado' : 'desactivado (falta configurar Brevo)'} · WhatsApp: con un toque</li>`;
   const r = S.sistema.ultimaRevision;
   $('#pie-revision').textContent = r
     ? `Última revisión ${haceCuanto(r.en)}: ${r.enviados ? plural(r.enviados, 'aviso enviado', 'avisos enviados') : 'sin avisos nuevos'}.`
@@ -288,6 +289,15 @@ const acciones = {
   },
 
   salir() { salir(); },
+
+  async 'reenviar-email'(d, boton) {
+    const a = S.avisos.find((x) => x.id === Number(d.id));
+    await ocupado(boton, async () => {
+      const r = await api(`/api/avisos/${a.id}/reenviar-email`, { method: 'POST' });
+      await cargar({ silencioso: true });
+      toast(r.estado === 'enviado' ? `Le mandamos el mail a ${a.cliente}.` : 'Los mails automáticos están desactivados: configurá Brevo para que salgan.');
+    });
+  },
 
   ayuda() { $('#dlg-ayuda').showModal(); },
 

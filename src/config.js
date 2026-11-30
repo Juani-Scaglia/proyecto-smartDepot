@@ -48,6 +48,14 @@ export const config = {
   // Firma las cookies de sesión. Tiene que ser larga, aleatoria y secreta.
   sesionSecreto: env.SESION_SECRETO ?? '',
 
+  // Mails automáticos (Brevo, por API web: Render gratis bloquea SMTP). Sin clave, los mails solo se muestran en consola.
+  email: {
+    brevoClave: env.BREVO_API_KEY ?? '',
+    remitente: (env.EMAIL_REMITENTE ?? '').trim(),           // email verificado en Brevo
+    remitenteNombre: env.EMAIL_REMITENTE_NOMBRE || 'Smart Depot',
+    responderA: (env.EMAIL_RESPONDER_A ?? '').trim(),        // opcional: a dónde llegan las respuestas
+  },
+
   db: {
     cliente: (env.DB_CLIENTE || 'sqlite').toLowerCase(),   // 'sqlite' | 'mysql'
     archivo: env.DB_PATH || path.join(raiz, 'data', 'reposicion.db'),
@@ -78,4 +86,5 @@ export const configPublica = () => ({
   maxIntentos: config.maxIntentos,
   revisarCadaMin: config.revisarCadaMin,
   baseDeDatos: config.db.cliente,
+  emailAutomatico: Boolean(config.email.brevoClave && config.email.remitente),
 });

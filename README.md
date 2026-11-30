@@ -66,6 +66,7 @@ Atajos del panel: `N` nueva compra · `R` revisar avisos · `/` buscar · `A` av
 | `POSPONER_DIAS`    | `3`                     | Si responde "todavía tengo", cuándo reintentar             |
 | `MAX_INTENTOS`     | `3`                     | Avisos máximos por ciclo                                   |
 | `REVISAR_CADA_MIN` | `60`                    | Cada cuánto corre la revisión automática                   |
+| `BREVO_API_KEY` / `EMAIL_REMITENTE` | *(vacío)* | Mails automáticos con Brevo (gratis). Sin esto, los mails solo se ven en la consola |
 | `BASE_URL`         | `http://localhost:3000` | URL pública que va en el link que recibe el cliente        |
 | `PANEL_USUARIO` / `PANEL_CLAVE` | *(vacío)*  | Usuario y clave del admin. Sin esto nadie puede entrar al panel |
 | `SESION_SECRETO`   | *(aleatorio)*           | Firma las sesiones. Si falta, se inventa uno y las sesiones se cierran al reiniciar |
@@ -82,7 +83,8 @@ Todas se pueden poner en el archivo `.env`.
 
 ## Envío de mensajes
 
-Hoy el aviso se imprime en consola y, en el panel, el botón **Mandar por WhatsApp** abre el chat con el mensaje ya escrito. Para que salga solo, conectá un canal en [src/notificador.js](src/notificador.js) (WhatsApp Business API, Twilio, email…).
+- **Email: automático.** Cada aviso le llega al cliente por mail (Brevo, gratis hasta 300 por día). Configuración en [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md#5-mails-automáticos-brevo-gratis).
+- **WhatsApp: con un toque.** En el panel, el botón **Mandar por WhatsApp** abre el chat con el mensaje ya escrito (gratis). La API oficial de WhatsApp cobra por mensaje; si algún día se quiere automatizar, se conecta en [src/notificador.js](src/notificador.js).
 
 ## Estructura
 

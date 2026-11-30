@@ -248,3 +248,13 @@ td.acc { text-align: right; width: 1%; }
   #btn-revisar .btn-revisar-texto { display: none; }
   #btn-revisar { padding: 0 14px; }
 }
+
+/* Estado del mail automático en cada aviso */
+.email-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: .84rem; }
+.email-estado { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; opacity: .9; }
+.email-estado svg { width: 15px; height: 15px; }
+.email-estado--ok svg { color: var(--lima); }
+.aviso--pide .email-estado--ok svg { color: var(--ok); }
+.email-estado--error { color: #FFC2CE; }
+.aviso--pide .email-estado--error { color: var(--peligro); }
+.aviso .email-fila .btn--fantasma { padding: 0 10px; min-height: 32px; }

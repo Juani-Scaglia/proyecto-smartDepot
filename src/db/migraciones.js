@@ -193,3 +193,17 @@ mysql.push([
   ) ${TABLA}`,
   ...sembrarPacks,
 ]);
+
+// ---------------------------------------------------------------------------
+// 4 · estado del mail automático de cada aviso
+// ---------------------------------------------------------------------------
+sqlite.push([
+  `ALTER TABLE avisos ADD COLUMN email_estado TEXT`,      // enviado | sin_email | desactivado | error
+  `ALTER TABLE avisos ADD COLUMN email_enviado TEXT`,
+  `ALTER TABLE avisos ADD COLUMN email_error TEXT`,
+]);
+mysql.push([
+  `ALTER TABLE avisos ADD COLUMN email_estado VARCHAR(20) NULL`,
+  `ALTER TABLE avisos ADD COLUMN email_enviado VARCHAR(30) NULL`,
+  `ALTER TABLE avisos ADD COLUMN email_error VARCHAR(300) NULL`,
+]);
