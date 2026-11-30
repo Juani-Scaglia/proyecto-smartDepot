@@ -58,23 +58,31 @@ Render gratis se duerme a los 15 minutos sin visitas. Mientras duerme no puede r
    - En opciones avanzadas, poné el timeout en **el máximo**, porque la primera llamada tiene que esperar a que la app despierte.
 3. Guardalo y tocá **Test run**. Tiene que responder `{"ok":true,"enviados":…}`.
 
-## 5. Mails automáticos: Brevo (gratis)
+## 5. Mails automáticos desde Gmail
 
-Cada aviso le llega al cliente **por mail automáticamente**, si tiene email cargado. El WhatsApp se sigue mandando con un toque desde el panel, gratis.
+Cada aviso le llega al cliente **por mail automáticamente, desde tu Gmail**, si tiene email cargado. El WhatsApp se sigue mandando con un toque desde el panel, gratis.
 
-Render gratis **bloquea el envío por SMTP**, así que Gmail no sirve. Brevo manda por API web y es gratis hasta 300 mails por día.
+Render gratis **bloquea el SMTP** (la forma común de conectarse a Gmail). Por eso el mail pasa por un pequeño script de Google en tu cuenta: la web se lo manda por HTTPS y el script lo envía desde tu Gmail. Es gratis, hasta unos **100 mails por día**.
 
-1. Creá una cuenta en <https://www.brevo.com> (plan **Free**, sin tarjeta).
-2. **Verificá el remitente:** en *Senders, Domains & Dedicated IPs → Senders* agregá el email desde el que querés mandar (por ejemplo, tu Gmail). Brevo te manda un mail con un link para confirmarlo.
-3. **Creá la clave:** en *SMTP & API → API Keys*, tocá **Generate a new API key** y copiala (empieza con `xkeysib-`).
-4. En Render, en **Environment**, completá:
-   - `BREVO_API_KEY`: la clave.
-   - `EMAIL_REMITENTE`: el email que verificaste.
-5. **Save Changes**. En el pie del panel tiene que decir "Mail automático: activado".
+1. Entrá a <https://script.google.com> con la cuenta de Gmail que va a mandar los avisos y tocá **Proyecto nuevo**.
+2. Borrá lo que aparece y pegá todo el contenido de [`gmail-apps-script.gs`](gmail-apps-script.gs).
+3. En la línea `const CLAVE = '…'`, poné tu clave (la de `GMAIL_CLAVE`). Guardá con el ícono del disquete.
+4. **Dar permiso:** arriba elegí la función **probar** y tocá **▶ Ejecutar**. Google pide autorización:
+   - **Revisar permisos** → elegí tu cuenta.
+   - Si dice "Google no verificó esta app": **Configuración avanzada → Ir a … (no seguro)**. Es normal: la app es tuya.
+   - **Permitir**. Te llega un mail "Smart Depot · prueba".
+5. **Publicar:** **Implementar → Nueva implementación** → engranaje → **Aplicación web**:
+   - *Ejecutar como*: **Yo**.
+   - *Quién tiene acceso*: **Cualquier persona**. (Sin la clave nadie puede usarlo para mandar mails.)
+   - **Implementar** y copiá la **URL de la aplicación web** (termina en `/exec`).
+6. En Render, en **Environment**, completá:
+   - `GMAIL_SCRIPT_URL`: esa URL.
+   - `GMAIL_CLAVE`: la misma clave del paso 3.
+7. **Save Changes**. En el pie del panel tiene que decir "Mail automático: activado".
 
 En el panel, cada aviso muestra si el mail salió, si falló (con "Reintentar mail") o si el cliente no tiene email.
 
-> Si mandás desde un Gmail, algunos mails pueden caer en spam. Para que lleguen mejor, a futuro conviene un dominio propio (ej. `avisos@smartdepot.com.ar`) verificado en Brevo.
+> Si cambiás el código del script, tenés que hacer **Implementar → Gestionar implementaciones → editar → Versión nueva**. Si no, sigue corriendo la versión anterior.
 
 ## Probar
 

@@ -31,7 +31,7 @@ services:
         generateValue: true                     # Render inventa una clave aleatoria
       - key: SESION_SECRETO
         generateValue: true                     # firma las cookies de sesión
-      - key: BREVO_API_KEY                      # mails automáticos (Brevo, gratis 300/día)
+      - key: GMAIL_SCRIPT_URL                   # mails automáticos: URL del Apps Script (termina en /exec)
         sync: false
-      - key: EMAIL_REMITENTE                    # el email verificado en Brevo
+      - key: GMAIL_CLAVE                        # la misma clave que está en el script
         sync: false

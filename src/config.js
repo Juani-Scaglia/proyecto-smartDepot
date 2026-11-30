@@ -48,10 +48,11 @@ export const config = {
   // Firma las cookies de sesión. Tiene que ser larga, aleatoria y secreta.
   sesionSecreto: env.SESION_SECRETO ?? '',
 
-  // Mails automáticos (Brevo, por API web: Render gratis bloquea SMTP). Sin clave, los mails solo se muestran en consola.
+  // Mails automáticos desde tu Gmail, a través de un Apps Script (docs/gmail-apps-script.gs).
+  // Render gratis bloquea SMTP, así que el mail sale por HTTPS. Sin configurar, los mails solo se muestran en consola.
   email: {
-    brevoClave: env.BREVO_API_KEY ?? '',
-    remitente: (env.EMAIL_REMITENTE ?? '').trim(),           // email verificado en Brevo
+    scriptUrl: (env.GMAIL_SCRIPT_URL ?? '').trim(),           // URL de la app web del script (termina en /exec)
+    scriptClave: (env.GMAIL_CLAVE ?? '').trim(),              // la misma clave que pegaste en el script
     remitenteNombre: env.EMAIL_REMITENTE_NOMBRE || 'Smart Depot',
     responderA: (env.EMAIL_RESPONDER_A ?? '').trim(),        // opcional: a dónde llegan las respuestas
   },
@@ -86,5 +87,5 @@ export const configPublica = () => ({
   maxIntentos: config.maxIntentos,
   revisarCadaMin: config.revisarCadaMin,
   baseDeDatos: config.db.cliente,
-  emailAutomatico: Boolean(config.email.brevoClave && config.email.remitente),
+  emailAutomatico: Boolean(config.email.scriptUrl && config.email.scriptClave),
 });

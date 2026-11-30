@@ -1,5 +1,6 @@
 // Envío de avisos.
-//   · Email: AUTOMÁTICO, por la API de Brevo (gratis hasta 300 mails/día). Sin configurar, se muestra en consola.
+//   · Email: AUTOMÁTICO, sale desde tu Gmail a través de un Apps Script (gratis, ~100 mails/día).
+//     Render gratis bloquea SMTP, por eso el mail viaja por HTTPS al script. Sin configurar, se muestra en consola.
 //   · WhatsApp: MANUAL. El panel arma el link wa.me con el mensaje listo y se manda con un toque (gratis).
 import { config } from './config.js';
 
@@ -62,35 +63,31 @@ export function armarEmail({ cliente, producto, promedioDias, ultimaCompra, toke
 
 // ---------- Envío ----------
 
-/** Manda el mail por Brevo. Devuelve { estado, detalle }; nunca tira error (un mail fallido no frena los avisos). */
+/** Manda el mail desde Gmail (vía Apps Script). Devuelve { estado, detalle }; nunca tira error (un mail fallido no frena los avisos). */
 export async function enviarEmail({ para, nombre, asunto, texto, html }) {
-  const { brevoClave, remitente, remitenteNombre, responderA } = config.email;
+  const { scriptUrl, scriptClave, remitenteNombre, responderA } = config.email;
   if (!para || !EMAIL.test(para)) return { estado: 'sin_email' };
-  if (!brevoClave || !remitente) {
+  if (!scriptUrl || !scriptClave) {
     console.log(`\n✉️  (mail automático desactivado) Para: ${para}\nAsunto: ${asunto}\n${texto}\n`);
     return { estado: 'desactivado' };
   }
   try {
-    const r = await fetch('https://api.brevo.com/v3/smtp/email', {
+    // Google responde con una redirección: fetch la sigue sola y trae la respuesta del script.
+    const r = await fetch(scriptUrl, {
       method: 'POST',
-      headers: { 'api-key': brevoClave, 'content-type': 'application/json', accept: 'application/json' },
-      body: JSON.stringify({
-        sender: { email: remitente, name: remitenteNombre },
-        to: [{ email: para, name: nombre }],
-        ...(responderA && { replyTo: { email: responderA } }),
-        subject: asunto,
-        htmlContent: html,
-        textContent: texto,
-      }),
-      signal: AbortSignal.timeout(15_000),
+      headers: { 'content-type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ clave: scriptClave, para, nombre, asunto, texto, html, remitenteNombre, responderA }),
+      signal: AbortSignal.timeout(30_000),
     });
-    if (r.ok) return { estado: 'enviado' };
     const cuerpo = await r.text().catch(() => '');
-    let motivo = cuerpo;
-    try { motivo = JSON.parse(cuerpo).message ?? cuerpo; } catch { /* texto plano */ }
-    return { estado: 'error', detalle: `Brevo ${r.status}: ${motivo}`.slice(0, 290) };
+    let res = null;
+    try { res = JSON.parse(cuerpo); } catch { /* no es JSON: Google mostró una página de error o de permisos */ }
+    if (r.ok && res?.ok) return { estado: 'enviado' };
+    const motivo = res?.error
+      ?? (r.ok ? 'el script no respondió bien (¿lo implementaste con acceso "Cualquier persona"?)' : `HTTP ${r.status}`);
+    return { estado: 'error', detalle: `Gmail: ${motivo}`.slice(0, 290) };
   } catch (e) {
-    return { estado: 'error', detalle: `No se pudo conectar con Brevo: ${e.message}`.slice(0, 290) };
+    return { estado: 'error', detalle: `No se pudo conectar con el script de Gmail: ${e.message}`.slice(0, 290) };
   }
 }
 

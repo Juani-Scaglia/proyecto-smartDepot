@@ -1,16 +1,16 @@
-// Mails automáticos: se simula la API de Brevo (no se manda ningún mail de verdad).
+// Mails automáticos: se simula el script de Gmail (no se manda ningún mail de verdad).
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 
 process.env.DB_CLIENTE = 'sqlite';
 process.env.DB_PATH = ':memory:';
-process.env.BREVO_API_KEY = 'clave-falsa';
-process.env.EMAIL_REMITENTE = 'avisos@smartdepot.test';
+process.env.GMAIL_SCRIPT_URL = 'https://script.google.com/macros/s/falso/exec';
+process.env.GMAIL_CLAVE = 'clave-falsa';
 process.env.BASE_URL = 'https://smartdepot.test';
 
-// Brevo simulado: guarda lo que se le pidió y responde lo que diga `respuesta`.
+// Script de Gmail simulado: guarda lo que se le pidió y responde lo que diga `respuesta`.
 const pedidos = [];
-let respuesta = { status: 201, cuerpo: '{"messageId":"x"}' };
+let respuesta = { status: 200, cuerpo: '{"ok":true,"quedanHoy":99}' };
 globalThis.fetch = async (url, op) => {
   pedidos.push({ url, op, body: JSON.parse(op.body) });
   return new Response(respuesta.cuerpo, { status: respuesta.status });
@@ -30,19 +30,19 @@ for (const c of [conEmail, sinEmail]) {
 }
 const avisoDe = async (clienteId) => (await s.listarAvisos()).find((a) => a.cliente_id === clienteId);
 
-test('al generarse un aviso sale el mail automático por Brevo, con el link de respuesta', async () => {
+test('al generarse un aviso sale el mail automático por Gmail, con el link de respuesta', async () => {
   const r = await s.revisar('2026-09-19');
   assert.equal(r.enviados.length, 2);
   assert.equal(pedidos.length, 1);                                   // solo el que tiene email
   const { url, op, body } = pedidos[0];
-  assert.equal(url, 'https://api.brevo.com/v3/smtp/email');
-  assert.equal(op.headers['api-key'], 'clave-falsa');
-  assert.equal(body.to[0].email, 'escuela@mail.com');
-  assert.equal(body.sender.email, 'avisos@smartdepot.test');
-  assert.match(body.subject, /¿Te enviamos Hojas\?/);
+  assert.equal(url, 'https://script.google.com/macros/s/falso/exec');
+  assert.equal(body.clave, 'clave-falsa');
+  assert.equal(body.para, 'escuela@mail.com');
+  assert.equal(body.remitenteNombre, 'Smart Depot');
+  assert.match(body.asunto, /¿Te enviamos Hojas\?/);
   const a = await avisoDe(conEmail);
-  assert.ok(body.htmlContent.includes(`https://smartdepot.test/r/${a.token}`));
-  assert.ok(body.textContent.includes(`https://smartdepot.test/r/${a.token}`));
+  assert.ok(body.html.includes(`https://smartdepot.test/r/${a.token}`));
+  assert.ok(body.texto.includes(`https://smartdepot.test/r/${a.token}`));
 
   assert.equal(a.email_estado, 'enviado');
   assert.ok(a.email_enviado);
@@ -50,16 +50,16 @@ test('al generarse un aviso sale el mail automático por Brevo, con el link de r
   assert.equal((await avisoDe(sinEmail)).email_estado, 'sin_email');
 });
 
-test('si Brevo falla, el aviso igual se crea y queda registrado el error; se puede reintentar', async () => {
+test('si Gmail falla, el aviso igual se crea y queda registrado el error; se puede reintentar', async () => {
   await s.registrarCompra({ clienteId: conEmail, productoId: hojas, fecha: '2026-09-25' }, { hoy: '2026-09-25' });
-  respuesta = { status: 401, cuerpo: '{"message":"Key not found"}' };
+  respuesta = { status: 200, cuerpo: '{"ok":false,"error":"Clave incorrecta"}' };
   await s.revisar('2026-10-05');
   const a = (await s.listarAvisos()).find((x) => x.cliente_id === conEmail && x.estado !== 'cerrado');
   assert.equal(a.email_estado, 'error');
-  assert.match(a.email_error, /Key not found/);
+  assert.match(a.email_error, /Clave incorrecta/);
 
   await assert.rejects(s.reenviarEmail(a.id), /No se pudo mandar el mail/);
-  respuesta = { status: 201, cuerpo: '{}' };
+  respuesta = { status: 200, cuerpo: '{"ok":true}' };
   assert.equal((await s.reenviarEmail(a.id)).estado, 'enviado');
   assert.equal((await s.listarAvisos()).find((x) => x.id === a.id).email_estado, 'enviado');
 });
@@ -76,4 +76,13 @@ test('el contenido del mail escapa los datos (no se puede inyectar HTML)', () =>
   assert.ok(html.includes('14 días'));
   assert.ok(html.includes('11/09/2026'));
   assert.equal(asunto, '¿Te enviamos Hojas & "más"?');
+});
+
+test('si Google devuelve una página en vez del script (permisos mal puestos), queda un error que se entiende', async () => {
+  const { enviarEmail } = await import('../src/notificador.js');
+  respuesta = { status: 200, cuerpo: '<html>Iniciar sesión - Cuentas de Google</html>' };
+  const r = await enviarEmail({ para: 'a@b.com', nombre: 'A', asunto: 'x', texto: 'x', html: 'x' });
+  assert.equal(r.estado, 'error');
+  assert.match(r.detalle, /Cualquier persona/);
+  respuesta = { status: 200, cuerpo: '{"ok":true}' };
 });
