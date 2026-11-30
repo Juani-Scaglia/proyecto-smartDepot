@@ -58,6 +58,15 @@ Render gratis se duerme a los 15 minutos sin visitas. Mientras duerme no puede r
    - En opciones avanzadas, poné el timeout en **el máximo**, porque la primera llamada tiene que esperar a que la app despierte.
 3. Guardalo y tocá **Test run**. Tiene que responder `{"ok":true,"enviados":…}`.
 
+### Que nunca se duerma (sin la pantalla de carga de Render)
+
+Creá **otro** cronjob que visite la web cada 10 minutos, así nunca llega a dormirse:
+
+- URL: `https://TU-APP.onrender.com/salud` (no toca la base de datos, es liviano).
+- Schedule: **every 10 minutes**.
+
+Un servicio prendido todo el mes usa ~744 h y el plan gratis da 750 h, así que entra justo. Esto vale mientras sea **el único** servicio gratis en tu cuenta de Render.
+
 ## 5. Mails automáticos desde Gmail
 
 Cada aviso le llega al cliente **por mail automáticamente, desde tu Gmail**, si tiene email cargado. El WhatsApp se sigue mandando con un toque desde el panel, gratis.
